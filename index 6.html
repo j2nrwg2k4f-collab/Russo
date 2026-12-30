@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Russo</title>
+<meta name="claude:search" content="App per imparare il russo partendo da zero, in italiano. Percorso a fermate come una linea della metropolitana, dall’alfabeto cirillico ai dialoghi, con una sezione sulle città russe e le loro storie, esercizi di ascolto, scrittura e frasi, ripasso a intervalli, vocabolario, grammatica e progressi. Colori pieni delle linee, simile a Duolingo o Anki.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d52b1e">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Russo">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icona.png"><link rel="icon" href="icona.png">
+<style>
+:root{color-scheme:light dark;--c:#d52b1e;--bg:light-dark(#fff,#141517);--ink:light-dark(#17181a,#f1f1ef);--mut:light-dark(#5d6166,#a6aaaf);--well:light-dark(#f1f1ef,#212326);--ln:light-dark(#d9d9d6,#3a3d41);--ok:light-dark(#17733d,#7fdba0);--okb:light-dark(#dcf3e3,#17382a);--no:light-dark(#b3231a,#ff9b92);--nob:light-dark(#fde3e0,#44201d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;touch-action:manipulation}
+input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;width:100%;min-height:46px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font-size:36px;line-height:1.05;font-weight:700;text-wrap:balance}h2{font-size:21px;margin:30px 0 12px;font-weight:600}h3{font-size:17px;margin:22px 0 6px}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.w{max-width:640px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+small{font-size:14px;color:var(--mut);display:block}.mut{color:var(--mut)}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<style>
+header,.fin{background:var(--c);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 0 26px}
+header.sm{padding-bottom:20px}header.sm input{margin-top:14px;border-color:transparent}
+.top{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.ann{font-size:20px;margin:34px 0 6px;opacity:.95}header .sub,.fin .sub{margin-top:8px;max-width:44ch}
+.rail{display:flex;justify-content:space-between;align-items:center;height:22px;margin:26px 0 24px;background:linear-gradient(#fff,#fff) center/100% 5px no-repeat}
+.rail i{width:18px;height:18px;border-radius:50%;background:var(--c);border:4px solid #fff}.rail i.d{background:#fff}.rail i.n{width:30px;height:30px;border-width:7px}
+.go{display:block;width:100%;min-height:54px;border-radius:14px;background:#fff;color:#17181a;font-weight:700;font-size:18px;text-align:center;padding:8px 16px}.go:disabled{opacity:.55}
+.num{font-size:92px;line-height:1;font-weight:700;margin-top:20px}header .num+.sub{margin:0 0 20px}
+.line{border-bottom:1px solid var(--ln)}
+.lh{display:flex;gap:14px;align-items:center;width:100%;padding:16px 0}.lh em{width:36px;height:36px;border-radius:50%;background:var(--l);color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;flex:none}.lh b{font-size:19px;font-weight:600}
+ol{list-style:none;margin:0;padding:0 0 4px}
+li{position:relative;padding-left:50px}li::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:6px;background:var(--l)}li:first-child::before{top:50%}li:last-child::before{bottom:50%}
+li::after{content:"";position:absolute;left:8px;top:calc(50% - 10px);width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid var(--l)}li.d::after{background:var(--l)}li.x::after{border-radius:4px}
+li button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:62px;padding:8px 0}li b{font-weight:600}li em{font-style:normal;font-weight:600}li button:disabled{opacity:.5;cursor:default}li svg{width:18px;height:18px}
+.gl{margin:6px 0 18px 50px;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+main{padding-top:10px;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+#nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--ln);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+#nav button{position:relative;flex:1;max-width:110px;min-height:50px;display:grid;justify-items:center;align-content:center;font-size:13px;color:var(--mut);gap:2px}#nav [aria-current]{color:var(--ink);font-weight:600}
+#nav b{position:absolute;top:0;left:54%;background:#d52b1e;color:#fff;border-radius:10px;font-size:13px;line-height:18px;min-width:18px;padding:0 5px;text-align:center}
+.mem{display:grid;grid-template-columns:1fr auto;padding:8px 0}.mem div{grid-column:1/-1;height:10px;background:var(--well);border-radius:5px;overflow:hidden;margin-top:6px}.mem i{display:block;height:100%}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.btns button{flex:1 1 130px;min-height:50px;border-radius:14px;background:var(--well);font-weight:600;text-align:center;padding:8px 12px}.btns button:disabled{opacity:.5}.go.c,.btns .go.c{background:var(--c);color:#fff}.end{margin-top:26px}.end button{flex-basis:100%}
+.uh{border-bottom:3px solid;padding-bottom:6px}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .uh{color:var(--ink)!important}}:root[data-theme=dark] .uh{color:var(--ink)!important}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:0 12px;width:100%;padding:11px 0;border-bottom:1px solid var(--ln);align-items:center}.row [lang]{font-size:20px;font-weight:600}.row small,.row .it{grid-column:1}.row svg{grid-column:2;grid-row:1/4;color:var(--mut)}
+.list button{display:block;width:100%;min-height:56px;border-bottom:1px solid var(--ln);font-size:18px;font-weight:600}
+.bk svg{width:20px}header .bk{display:flex;align-items:center;gap:4px;min-height:44px;font-weight:600;margin-left:-6px}
+.pr p{margin:14px 0;max-width:64ch}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--ln);vertical-align:top}th{font-size:14px;color:var(--mut);font-weight:600}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0}.kp b{display:block;font-size:40px;line-height:1.1}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;text-align:center;font-size:13px}.wk i{display:block;background:#ffffff80;border-radius:4px;margin:3px 0}.wk i.ok{background:#fff}.wk small{color:#fff;font-size:13px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg button{border:2px solid var(--ln);border-radius:14px;padding:10px;text-align:center}.seg b{display:block;font-size:22px}.seg [aria-pressed=true]{border-color:var(--ink);background:var(--well)}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:11px 0;border-bottom:1px solid var(--ln)}.sw b{font-weight:600}.sw i{flex:none;width:52px;height:32px;border-radius:16px;background:var(--ln);position:relative;transition:.15s}.sw i::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.15s}.sw[aria-checked=true] i{background:#1f8a4c}.sw[aria-checked=true] i::after{left:23px}
+.mp{width:100%;height:auto;margin:16px 0 4px;display:block;overflow:visible;stroke:none;fill:#fff}.mp text{paint-order:stroke;stroke:var(--c);stroke-width:4px;font-size:12.5px;font-weight:600}header .ru{margin:8px 0 0}.ck{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-block:1px solid var(--ln);padding:14px 0}.ck b{font-size:19px;font-weight:600;line-height:1.25;display:block}.cf{font-size:18px;margin-top:18px}
+#bk .go{margin-top:10px}
+</style>
+<style>
+.ses{min-height:100dvh;display:flex;flex-direction:column}
+.sh{display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top,0px)) 18px 8px 8px;max-width:640px;width:100%;margin:0 auto}.sh button{width:44px;height:44px;display:grid;place-items:center}.pg{flex:1;height:10px;border-radius:5px;background:var(--well);overflow:hidden}.pg i{display:block;height:100%;background:var(--c);border-radius:5px;transition:width .25s}
+.sb{flex:1;width:100%;padding-top:10px;padding-bottom:24px}
+.ask{color:var(--mut);font-weight:600}.ru{font-size:52px;line-height:1.15;font-weight:700;margin:18px 0 4px;overflow-wrap:break-word}.ru.m{font-size:36px}.ru.s{font-size:28px}.ru.xl{font-size:128px;line-height:1.05}
+.pn{color:var(--mut);font-size:19px}.mean{font-size:24px;line-height:1.25;margin-top:14px}.ex{margin-top:18px;background:var(--well);border-radius:14px;padding:14px 16px}.ex b{font-size:20px}
+.qi{font-size:28px;line-height:1.2;font-weight:700;margin:14px 0 20px}
+.spk{display:flex;gap:10px;margin:20px 0}.spk button{min-height:52px;border-radius:26px;background:var(--well);padding:0 20px;font-weight:600}.spk button:first-child{background:var(--c);color:#fff;width:72px;display:grid;place-items:center;padding:0}.mu{color:var(--mut);text-decoration:underline;min-height:44px}
+.op{display:grid;gap:10px;margin-top:16px}.op.g{grid-template-columns:1fr 1fr}.op.g button{font-size:28px;text-align:center;min-height:80px}
+.op button,.pr2 button{border:2px solid var(--ln);border-radius:14px;padding:12px 16px;min-height:56px;font-size:18px;width:100%}.op .ok{border-color:var(--ok);background:var(--okb)}.op .no,.pr2 .no{border-color:var(--no);background:var(--nob)}
+.pr2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.pr2>div{display:grid;gap:10px;grid-auto-rows:1fr}.pr2 button{padding:8px 10px;font-size:17px;text-align:center;overflow-wrap:break-word}.pr2 .s{border-color:var(--ink);background:var(--well)}.pr2 button:disabled{opacity:.3}
+.ln{min-height:116px;border-block:2px solid var(--ln);padding:10px 0;margin-bottom:18px}.ln,.sb .bk{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}.ln button,.sb .bk button{min-height:46px;padding:6px 14px;border-radius:12px;background:var(--well);font-size:19px}.sb .bk button:disabled{color:transparent}
+.ty{font-size:36px;font-weight:700;border-bottom:3px solid var(--ink);min-height:56px;line-height:54px}.ty i{display:inline-block;width:3px;height:34px;background:var(--c);vertical-align:middle;margin-left:2px}
+.kb{margin:18px -10px 0}.kb div{display:flex;gap:4px;margin-bottom:7px}.kb button{flex:1;min-height:48px;border-radius:8px;background:var(--well);text-align:center;font-size:20px}.kb div:last-child button{font-size:17px;font-weight:600}
+.dl{display:grid;gap:10px;margin-top:16px}.dl button{background:var(--well);border-radius:16px 16px 16px 4px;padding:12px 16px;width:88%}.dl .b{justify-self:end;background:var(--c);color:#fff;border-radius:16px 16px 4px 16px}.dl .b small{color:#fff}.dl b{font-size:19px;font-weight:600}.dl span{display:block;font-size:15px}
+.sf{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(14px + env(safe-area-inset-bottom,0px))}.sf .go{background:var(--c);color:#fff}.sf p{margin-bottom:10px}.sf p b{display:block;font-size:20px}.sf p span{display:block}.sf.ok{background:var(--okb)}.sf.ok p b{color:var(--ok)}.sf.no{background:var(--nob)}.sf.no p b{color:var(--no)}.sf .btns .go{flex:1 1 130px}
+.fin h1{font-size:30px;margin-top:8px}.fin+main{padding-bottom:40px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 16px;z-index:9}
+</style>
+<div id="app"></div><nav id="nav" aria-label="Sezioni"></nav><div id="toast" role="status" hidden></div>
+<script>
+// Contenuti del corso. Ogni riga: russo con accento | italiano. Lettere: lettera | suono | come si legge | esempio | significato
+const U=[
+{t:'Alfabeto',c:'#d52b1e',g:'suoni',l:[
+{id:'a1',t:'Lettere amiche',s:'Si leggono come sembrano',k:'L',d:`А|a|come in «casa»|ма́ма|mamma
+К|k|come la c di «cane»|кот|gatto
+М|m|come in «mare»|мо́ре|mare
+О|o|«o» se accentata, quasi «a» se non lo è|окно́|finestra
+Т|t|come in «tè»|там|là
+Е|je|come in «ieri»|е́сли|se`},
+{id:'a2',t:'Falsi amici',s:'Sembrano latine ma non lo sono',k:'L',d:`В|v|come in «vino», non è una B|вино́|vino
+Н|n|come in «naso», non è una H|нос|naso
+Р|r|come in «rosa», non è una P|ры́ба|pesce
+С|s|come in «sole», non è una C|сок|succo
+У|u|come in «luna», non è una Y|у́тро|mattina
+Х|kh|una h forte, raschiata in gola|хлеб|pane`},
+{id:'a3',t:'Suoni già tuoi',s:'Segni nuovi, suoni italiani',k:'L',d:`Б|b|come in «bene»|банк|banca
+Г|g|sempre dura, come in «gatto»|го́род|città
+Д|d|come in «dado»|дом|casa
+З|z|come la s di «rosa»|зима́|inverno
+И|i|come in «sì»|и́мя|nome
+Й|j|una i brevissima, come in «mai»|чай|tè
+Л|l|come in «luna», un po’ più scura|луна́|luna
+П|p|come in «pane»|парк|parco`},
+{id:'a4',t:'Soffi e schiocchi',s:'Le consonanti più russe',k:'L',d:`Ф|f|come in «fame»|фильм|film
+Ж|ž|come la j francese di «jour»|жена́|moglie
+Ш|š|«sc» di «scena», ma più dura|шко́ла|scuola
+Щ|šš|«sc» di «sci», lunga e dolce|щи|zuppa di cavolo
+Ч|č|come la c di «cena»|час|ora
+Ц|ts|come la z di «pizza»|центр|centro`},
+{id:'a5',t:'Vocali speciali e segni',s:'Con questa hai tutte le 33 lettere',k:'L',d:`Ё|jo|come in «iodio», sempre accentata|ёлка|abete di Natale
+Э|e|come la e aperta di «bello»|э́то|questo
+Ю|ju|come in «Iugoslavia»|юг|sud
+Я|ja|come in «iato»|я́блоко|mela
+Ы|y|una i detta con la lingua indietro|сыр|formaggio
+Ь|’|segno molle: ammorbidisce la consonante prima|день|giorno
+Ъ|–|segno duro: stacca la consonante dalla vocale|объе́кт|oggetto`},
+{id:'a6',t:'Le prime parole',s:'Leggi: le conosci già',d:`метро́|metropolitana
+такси́|taxi
+кафе́|bar, caffetteria
+рестора́н|ristorante
+теа́тр|teatro
+музе́й|museo
+аэропо́рт|aeroporto
+Росси́я|Russia
+Москва́|Mosca`}]},
+{t:'Primi incontri',c:'#1f8a4c',g:'accento',l:[
+{id:'b1',t:'Salutare',s:'Ciao, buongiorno, arrivederci',d:`приве́т|ciao
+здра́вствуйте|buongiorno (formale)
+до́брое у́тро|buongiorno (al mattino)
+до́брый день|buon pomeriggio
+до́брый ве́чер|buonasera
+пока́|ciao (andando via)
+до свида́ния|arrivederci
+споко́йной но́чи|buonanotte`},
+{id:'b2',t:'Parole gentili',s:'Grazie, prego, scusi',d:`да|sì
+нет|no
+спаси́бо|grazie
+пожа́луйста|per favore, prego
+извини́те|mi scusi
+хорошо́|bene
+пло́хо|male
+не́ за что|non c’è di che`},
+{id:'b3',t:'Presentarsi',s:'Nome e provenienza',d:`Как вас зову́т?|Come si chiama?
+Меня́ зову́т Ма́рко|Mi chiamo Marco
+о́чень прия́тно|molto piacere
+Отку́да вы?|Di dove è lei?
+Я из Ита́лии|Vengo dall’Italia
+Я италья́нец|Sono italiano
+Я италья́нка|Sono italiana`},
+{id:'b4',t:'Farsi capire',s:'Le frasi che ti salvano',d:`Я не понима́ю|Non capisco
+Я немно́го говорю́ по-ру́сски|Parlo un po’ russo
+Вы говори́те по-италья́нски?|Lei parla italiano?
+Повтори́те, пожа́луйста|Ripeta, per favore
+Говори́те ме́дленнее|Parli più lentamente
+Что э́то зна́чит?|Che cosa significa?
+Я не зна́ю|Non lo so`},
+{id:'b5',t:'Dialogo: ci conosciamo',s:'Anna e Marco si incontrano',k:'D',d:`Приве́т! Как тебя́ зову́т?|Ciao! Come ti chiami?
+Меня́ зову́т Ма́рко. А тебя́?|Mi chiamo Marco. E tu?
+А я А́нна. О́чень прия́тно!|Io sono Anna. Molto piacere!
+Отку́да ты, Ма́рко?|Di dove sei, Marco?
+Я из Ита́лии, из Ри́ма|Vengo dall’Italia, da Roma
+Ты хорошо́ говори́шь по-ру́сски!|Parli bene russo!
+Спаси́бо, но я то́лько учу́сь|Grazie, ma sto solo imparando`}]},
+{t:'Persone e famiglia',c:'#0a6ebd',g:'genere',l:[
+{id:'c1',t:'Io, tu, noi',s:'I pronomi',d:`я|io
+ты|tu
+он|lui
+она́|lei
+мы|noi
+вы|voi, Lei
+они́|loro
+кто|chi`},
+{id:'c2',t:'In famiglia',s:'Genitori, figli, fratelli',d:`семья́|famiglia
+мать|madre
+оте́ц|padre
+брат|fratello
+сестра́|sorella
+сын|figlio
+дочь|figlia
+муж|marito
+жена́|moglie`},
+{id:'c3',t:'Altre persone',s:'Amici, vicini, nonni',d:`челове́к|persona, uomo
+друг|amico
+подру́га|amica
+де́вушка|ragazza
+ребёнок|bambino
+ба́бушка|nonna
+де́душка|nonno
+сосе́д|vicino di casa`},
+{id:'c4',t:'Mio e tuo',s:'Il possessivo segue il genere',d:`мой брат|mio fratello
+моя́ сестра́|mia sorella
+моё и́мя|il mio nome
+мои́ роди́тели|i miei genitori
+твой друг|il tuo amico
+наш дом|la nostra casa
+её муж|suo marito (di lei)
+его́ жена́|sua moglie (di lui)`},
+{id:'c5',t:'Dialogo: la foto',s:'Chi è questa?',k:'D',d:`Кто э́то на фо́то?|Chi è nella foto?
+Э́то моя́ семья́|Questa è la mia famiglia
+А э́то твоя́ сестра́?|E questa è tua sorella?
+Да, её зову́т Ле́на|Sì, si chiama Lena
+Ско́лько ей лет?|Quanti anni ha lei?
+Ей два́дцать лет|Ha vent’anni
+Она́ о́чень краси́вая!|È molto bella!`}]},
+{t:'Cose e luoghi',c:'#8a4b2a',g:'agg',l:[
+{id:'d1',t:'Che cos’è?',s:'Oggetti intorno a te',d:`Что э́то?|Che cos’è questo?
+кни́га|libro
+телефо́н|telefono
+ключ|chiave
+де́ньги|soldi
+су́мка|borsa
+письмо́|lettera
+окно́|finestra
+дверь|porta`},
+{id:'d2',t:'In casa',s:'Stanze e mobili',d:`кварти́ра|appartamento
+ко́мната|stanza
+ку́хня|cucina
+ва́нная|bagno
+стол|tavolo
+стул|sedia
+крова́ть|letto
+ла́мпа|lampada`},
+{id:'d3',t:'Com’è?',s:'Aggettivi a coppie',d:`большо́й|grande
+ма́ленький|piccolo
+но́вый|nuovo
+ста́рый|vecchio
+хоро́ший|buono
+плохо́й|cattivo
+краси́вый|bello
+дорого́й|caro, costoso
+дешёвый|economico`},
+{id:'d4',t:'Colori',s:'Nella forma maschile',d:`бе́лый|bianco
+чёрный|nero
+кра́сный|rosso
+си́ний|blu
+голубо́й|azzurro
+зелёный|verde
+жёлтый|giallo
+се́рый|grigio`},
+{id:'d5',t:'Mettere insieme',s:'Nome e aggettivo d’accordo',d:`Э́то но́вый дом|Questa è una casa nuova
+Э́то кра́сная маши́на|Questa è una macchina rossa
+Како́е краси́вое мо́ре!|Che bel mare!
+У нас больша́я кварти́ра|Abbiamo un appartamento grande
+Где мой телефо́н?|Dov’è il mio telefono?
+Телефо́н на столе́|Il telefono è sul tavolo
+Ключ в су́мке|La chiave è nella borsa`}]},
+{t:'Numeri e tempo',c:'#c9560a',g:'numeri',l:[
+{id:'e1',t:'Da zero a dieci',s:'Contare',d:`ноль|zero
+оди́н|uno
+два|due
+три|tre
+четы́ре|quattro
+пять|cinque
+шесть|sei
+семь|sette
+во́семь|otto
+де́вять|nove
+де́сять|dieci`},
+{id:'e2',t:'Fino a mille',s:'Decine e centinaia',d:`оди́ннадцать|undici
+двена́дцать|dodici
+пятна́дцать|quindici
+два́дцать|venti
+три́дцать|trenta
+со́рок|quaranta
+пятьдеся́т|cinquanta
+сто|cento
+ты́сяча|mille`},
+{id:'e3',t:'I giorni',s:'La settimana comincia di lunedì',d:`понеде́льник|lunedì
+вто́рник|martedì
+среда́|mercoledì
+четве́рг|giovedì
+пя́тница|venerdì
+суббо́та|sabato
+воскресе́нье|domenica
+неде́ля|settimana`},
+{id:'e4',t:'Quando?',s:'Oggi, ieri, domani',d:`сего́дня|oggi
+вчера́|ieri
+за́втра|domani
+сейча́с|adesso
+у́тром|di mattina
+днём|di giorno
+ве́чером|di sera
+но́чью|di notte
+всегда́|sempre
+никогда́|mai`},
+{id:'e5',t:'Dialogo: a che ora?',s:'Prendere un appuntamento',k:'D',d:`Кото́рый час?|Che ora è?
+Сейча́с пять часо́в|Adesso sono le cinque
+Когда́ начина́ется фильм?|Quando comincia il film?
+В семь часо́в ве́чера|Alle sette di sera
+Дава́й встре́тимся в шесть|Incontriamoci alle sei
+Хорошо́, где?|Va bene, dove?
+О́коло метро́. До встре́чи!|Vicino alla metro. A dopo!`}]},
+{t:'Verbi di ogni giorno',c:'#7d2a87',g:'presente',l:[
+{id:'f1',t:'Verbi in -ать',s:'Prima coniugazione',d:`знать|sapere, conoscere
+рабо́тать|lavorare
+чита́ть|leggere
+ду́мать|pensare
+слу́шать|ascoltare
+понима́ть|capire
+отдыха́ть|riposare
+гуля́ть|passeggiare`},
+{id:'f2',t:'Verbi in -ить',s:'Seconda coniugazione',d:`говори́ть|parlare, dire
+люби́ть|amare
+смотре́ть|guardare
+ви́деть|vedere
+учи́ть|imparare, studiare
+звони́ть|telefonare
+кури́ть|fumare
+спать|dormire`},
+{id:'f3',t:'Usarli',s:'Io, tu, lui al presente',d:`Я рабо́таю в о́фисе|Lavoro in ufficio
+Что ты де́лаешь?|Che cosa fai?
+Он чита́ет кни́гу|Lui legge un libro
+Мы смо́трим фильм|Guardiamo un film
+Они́ говоря́т по-ру́сски|Loro parlano russo
+Я тебя́ люблю́|Ti amo
+Вы меня́ слу́шаете?|Mi ascolta?`},
+{id:'f4',t:'La giornata',s:'Dalla sveglia al letto',d:`Я встаю́ в семь часо́в|Mi alzo alle sette
+Я за́втракаю до́ма|Faccio colazione a casa
+Я иду́ на рабо́ту|Vado al lavoro
+Я обе́даю в час|Pranzo all’una
+Ве́чером я трениру́юсь|La sera mi alleno
+Я ложу́сь спать по́здно|Vado a dormire tardi`},
+{id:'f5',t:'Tempo libero',s:'Che cosa ti piace fare',d:`Мне нра́вится му́зыка|Mi piace la musica
+Я люблю́ путеше́ствовать|Amo viaggiare
+Он игра́ет в футбо́л|Lui gioca a calcio
+Она́ игра́ет на гита́ре|Lei suona la chitarra
+Я ча́сто гуля́ю в па́рке|Passeggio spesso nel parco
+Что вы лю́бите де́лать?|Che cosa le piace fare?`}]},
+{t:'Al ristorante',c:'#0e7c6b',g:'acc',l:[
+{id:'g1',t:'Da mangiare',s:'La spesa di base',d:`хлеб|pane
+мя́со|carne
+ры́ба|pesce
+ку́рица|pollo
+сыр|formaggio
+яйцо́|uovo
+рис|riso
+карто́шка|patate
+о́вощи|verdura
+фру́кты|frutta`},
+{id:'g2',t:'Da bere',s:'E qualcosa di dolce',d:`вода́|acqua
+ко́фе|caffè
+чай|tè
+молоко́|latte
+пи́во|birra
+вино́|vino
+сок|succo
+моро́женое|gelato
+са́хар|zucchero`},
+{id:'g3',t:'Piatti russi',s:'Da provare almeno una volta',d:`борщ|zuppa di barbabietola
+пельме́ни|ravioli russi
+блины́|crêpe russe
+пирожо́к|fagottino ripieno
+смета́на|panna acida
+ка́ша|porridge di cereali
+икра́|caviale
+вку́сно|buono (di sapore)`},
+{id:'g4',t:'Ordinare',s:'Dal menù al conto',d:`Мо́жно меню́, пожа́луйста?|Posso avere il menù, per favore?
+Я хочу́ борщ|Voglio il boršč
+Я бу́ду ры́бу|Prendo il pesce
+Мне, пожа́луйста, ко́фе с молоко́м|Per me un caffè col latte, per favore
+Без са́хара|Senza zucchero
+Я не ем мя́со|Non mangio carne
+Счёт, пожа́луйста|Il conto, per favore
+Прия́тного аппети́та!|Buon appetito!`},
+{id:'g5',t:'Dialogo: un tavolo per due',s:'Una cena a Mosca',k:'D',d:`До́брый ве́чер! У вас есть свобо́дный стол?|Buonasera! Avete un tavolo libero?
+Да, коне́чно. Вот меню́|Sì, certo. Ecco il menù
+Что вы посове́туете?|Che cosa consiglia?
+У нас о́чень вку́сный борщ|Il nostro boršč è molto buono
+Хорошо́, борщ и во́ду без га́за|Va bene, un boršč e acqua naturale
+Что́-нибудь ещё?|Qualcos’altro?
+Нет, э́то всё, спаси́бо|No, è tutto, grazie`}]},
+{t:'In città',c:'#3f4aa8',g:'prep',l:[
+{id:'h1',t:'Luoghi',s:'Dove si va',d:`у́лица|via
+пло́щадь|piazza
+магази́н|negozio
+апте́ка|farmacia
+больни́ца|ospedale
+вокза́л|stazione
+гости́ница|albergo
+це́рковь|chiesa
+мост|ponte`},
+{id:'h2',t:'Direzioni',s:'Destra, sinistra, dritto',d:`где|dove (stato)
+куда́|dove (moto)
+нале́во|a sinistra
+напра́во|a destra
+пря́мо|dritto
+бли́зко|vicino
+далеко́|lontano
+здесь|qui
+ря́дом|accanto`},
+{id:'h3',t:'Mezzi',s:'Muoversi',d:`авто́бус|autobus
+по́езд|treno
+самолёт|aereo
+маши́на|macchina
+велосипе́д|bicicletta
+биле́т|biglietto
+остано́вка|fermata
+ста́нция|stazione della metro`},
+{id:'h4',t:'Andare',s:'A piedi o con un mezzo',d:`Я иду́ домо́й|Vado a casa (a piedi)
+Я е́ду в Москву́|Vado a Mosca (con un mezzo)
+Куда́ ты идёшь?|Dove vai?
+Мы е́дем на метро́|Andiamo in metro
+Я живу́ в Ри́ме|Abito a Roma
+Он сейча́с на рабо́те|Lui adesso è al lavoro
+Дава́й пойдём пешко́м|Andiamo a piedi`},
+{id:'h5',t:'Dialogo: mi sono perso',s:'Chiedere la strada',k:'D',d:`Извини́те, где ста́нция метро́?|Scusi, dov’è la stazione della metro?
+Иди́те пря́мо, пото́м напра́во|Vada dritto, poi a destra
+Э́то далеко́?|È lontano?
+Нет, пять мину́т пешко́м|No, cinque minuti a piedi
+Как дое́хать до Кра́сной пло́щади?|Come si arriva alla Piazza Rossa?
+Вам ну́жно вы́йти че́рез две ста́нции|Deve scendere tra due fermate
+Большо́е спаси́бо!|Grazie mille!`}]},
+{t:'Avere e comprare',c:'#c2185b',g:'gen',l:[
+{id:'i1',t:'Io ho',s:'Letteralmente «presso di me c’è»',d:`У меня́ есть соба́ка|Ho un cane
+У тебя́ есть вре́мя?|Hai tempo?
+У него́ есть маши́на|Lui ha la macchina
+У неё есть брат|Lei ha un fratello
+У меня́ нет де́нег|Non ho soldi
+У нас нет вре́мени|Non abbiamo tempo
+Здесь никого́ нет|Qui non c’è nessuno`},
+{id:'i2',t:'Voglio, posso, devo',s:'I verbi che servono sempre',d:`Я хочу́ спать|Ho sonno
+Ты хо́чешь ко́фе?|Vuoi un caffè?
+Я не могу́|Non posso
+Вы мо́жете мне помо́чь?|Può aiutarmi?
+Мне на́до идти́|Devo andare
+Здесь нельзя́ кури́ть|Qui non si può fumare
+Мо́жно войти́?|Posso entrare?`},
+{id:'i3',t:'Vestiti',s:'Da mettere in valigia',d:`оде́жда|vestiti
+руба́шка|camicia
+брю́ки|pantaloni
+пла́тье|vestito da donna
+ку́ртка|giacca
+о́бувь|scarpe
+ша́пка|berretto
+разме́р|taglia`},
+{id:'i4',t:'Dialogo: in negozio',s:'Provare, pagare',k:'D',d:`Ско́лько э́то сто́ит?|Quanto costa questo?
+Две ты́сячи рубле́й|Duemila rubli
+Э́то сли́шком до́рого|È troppo caro
+Есть друго́й разме́р?|C’è un’altra taglia?
+Да, мо́жно приме́рить|Sì, può provarla
+Хорошо́, я э́то беру́|Va bene, lo prendo
+Мо́жно плати́ть ка́ртой?|Si può pagare con la carta?`}]},
+{t:'Tempo e stagioni',c:'#0b7f9e',g:'dat',l:[
+{id:'j1',t:'Le stagioni',s:'E la natura',d:`весна́|primavera
+ле́то|estate
+о́сень|autunno
+зима́|inverno
+со́лнце|sole
+снег|neve
+дождь|pioggia
+ве́тер|vento
+не́бо|cielo`},
+{id:'j2',t:'I mesi',s:'Suonano familiari',d:`янва́рь|gennaio
+февра́ль|febbraio
+март|marzo
+апре́ль|aprile
+май|maggio
+ию́нь|giugno
+ию́ль|luglio
+а́вгуст|agosto
+сентя́брь|settembre
+октя́брь|ottobre
+ноя́брь|novembre
+дека́брь|dicembre`},
+{id:'j3',t:'Che tempo fa?',s:'Caldo, freddo, freddissimo',d:`Кака́я сего́дня пого́да?|Che tempo fa oggi?
+Сего́дня хо́лодно|Oggi fa freddo
+Ле́том жа́рко|D’estate fa caldo
+Идёт снег|Nevica
+Идёт дождь|Piove
+Мне хо́лодно|Ho freddo
+На у́лице тепло́|Fuori fa mite`},
+{id:'j4',t:'Come stai?',s:'Stati d’animo con «a me»',d:`Как дела́?|Come va?
+Всё хорошо́|Tutto bene
+Мне ску́чно|Mi annoio
+Мне интере́сно|Mi interessa
+Я уста́л|Sono stanco
+Я уста́ла|Sono stanca
+Я го́лоден|Ho fame (uomo)
+Я ра́да тебя́ ви́деть|Sono contenta di vederti`}]},
+{t:'Raccontare',c:'#5c7a12',g:'passato',l:[
+{id:'k1',t:'Al passato',s:'-л, -ла, -ло, -ли',d:`Я был до́ма|Ero a casa (uomo)
+Она́ была́ в Москве́|Lei è stata a Mosca
+Что ты де́лал вчера́?|Che cosa hai fatto ieri?
+Мы смотре́ли футбо́л|Guardavamo la partita di calcio
+Он уже́ ушёл|Lui è già andato via
+Я купи́л биле́т|Ho comprato un biglietto
+Мы хорошо́ отдохну́ли|Ci siamo riposati bene`},
+{id:'k2',t:'Al futuro',s:'Буду più infinito',d:`За́втра я бу́ду рабо́тать|Domani lavorerò
+Что ты бу́дешь де́лать?|Che cosa farai?
+Мы бу́дем до́ма|Saremo a casa
+Я позвоню́ тебе́ ве́чером|Ti telefonerò stasera
+Я напишу́ письмо́|Scriverò una lettera
+Всё бу́дет хорошо́|Andrà tutto bene`},
+{id:'k3',t:'Coppie di verbi',s:'Azione in corso o conclusa',d:`де́лать|fare (in corso)
+сде́лать|fare (concluso)
+писа́ть|scrivere (in corso)
+написа́ть|scrivere (concluso)
+покупа́ть|comprare (in corso)
+купи́ть|comprare (concluso)
+говори́ть|parlare, dire
+сказа́ть|dire (concluso)`},
+{id:'k4',t:'Collegare le frasi',s:'Perché, ma, quando, se',d:`потому́ что|perché (risposta)
+почему́|perché? (domanda)
+но|ma
+и́ли|oppure
+когда́|quando
+е́сли|se
+пото́м|poi
+то́же|anche
+Я учу́ ру́сский, потому́ что люблю́ Росси́ю|Studio il russo perché amo la Russia`},
+{id:'k5',t:'Dialogo: il fine settimana',s:'Raccontare a un amico',k:'D',d:`Как ты провёл выходны́е?|Come hai passato il fine settimana?
+Отли́чно! Мы е́здили на мо́ре|Benissimo! Siamo andati al mare
+А что вы там де́лали?|E che cosa avete fatto lì?
+Пла́вали и мно́го гуля́ли|Abbiamo nuotato e passeggiato molto
+А я был до́ма и чита́л|Io invece sono stato a casa a leggere
+В сле́дующий раз пое́дем вме́сте!|La prossima volta andiamo insieme!`}]},
+{t:'In viaggio',c:'#5a6068',g:'str',l:[
+{id:'m1',t:'In albergo',s:'Dalla prenotazione alla chiave',d:`но́мер|camera d’albergo, numero
+па́спорт|passaporto
+бага́ж|bagaglio
+эта́ж|piano
+У меня́ заброни́рован но́мер|Ho una camera prenotata
+Во ско́лько за́втрак?|A che ora è la colazione?
+Здесь есть вай-фа́й?|C’è il wi-fi qui?
+Душ не рабо́тает|La doccia non funziona`},
+{id:'m2',t:'Il corpo',s:'Per spiegare dove fa male',d:`голова́|testa
+рука́|braccio, mano
+нога́|gamba, piede
+спина́|schiena
+живо́т|pancia
+го́рло|gola
+зуб|dente
+се́рдце|cuore
+глаз|occhio`},
+{id:'m3',t:'Dal medico',s:'Malesseri ed emergenze',d:`врач|medico
+лека́рство|medicina
+Мне пло́хо|Mi sento male
+У меня́ боли́т голова́|Ho mal di testa
+У меня́ температу́ра|Ho la febbre
+Помоги́те!|Aiuto!
+Вы́зовите ско́рую!|Chiami un’ambulanza!`},
+{id:'m4',t:'Dire la propria',s:'Opinioni e auguri',d:`Я ду́маю, что ты прав|Penso che tu abbia ragione
+Я согла́сен|Sono d’accordo (uomo)
+Мо́жет быть|Forse
+Мне всё равно́|Per me è uguale
+С днём рожде́ния!|Buon compleanno!
+С Но́вым го́дом!|Buon anno!
+За здоро́вье!|Alla salute!
+Уда́чи!|Buona fortuna!`},
+{id:'m5',t:'Dialogo: alla reception',s:'L’ultima fermata',k:'D',d:`Здра́вствуйте, я заброни́ровал но́мер|Buongiorno, ho prenotato una camera
+Ваш па́спорт, пожа́луйста|Il suo passaporto, per favore
+Вот, пожа́луйста|Eccolo, prego
+Ваш но́мер на тре́тьем этаже́|La sua camera è al terzo piano
+А где здесь лифт?|E dov’è l’ascensore?
+Лифт сле́ва от вас|L’ascensore è alla sua sinistra
+Спаси́бо, хоро́шего дня!|Grazie, buona giornata!`}]}
+];
+const tb=(h,...r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const G=[
+['suoni','Alfabeto e suoni',`<p>L’alfabeto cirillico ha 33 lettere: 10 vocali, 21 consonanti e 2 segni senza suono. Si legge quasi sempre come si scrive.</p><h3>Vocali in coppia</h3>${tb(['Dura','Molle'],['а','я (ja)'],['о','ё (jo)'],['у','ю (ju)'],['э','е (je)'],['ы','и'])}<p>Dopo una consonante, la vocale molle addolcisce la consonante: in <b>нет</b> la н è quasi «gn».</p><h3>Consonanti che cambiano</h3><p>A fine parola le sonore diventano sorde: <b>друг</b> si dice «druk», <b>хлеб</b> si dice «khljep», <b>муж</b> si dice «muš».</p><h3>Come leggere la pronuncia nell’app</h3><p>š = «sc» di scena; ž = j francese; č = «c» di cena; kh = h raschiata; ts = «z» di pizza; j = «i» breve; y = la vocale ы; z = «s» di rosa; ’ = consonante molle.</p>`],
+['accento','Accento e vocali',`<p>L’accento può cadere su qualsiasi sillaba e nei testi russi non si scrive. Qui lo trovi sempre segnato, per aiutarti.</p><p>Le vocali senza accento si indeboliscono:</p>${tb(['Scritto','Detto','Regola'],['молоко́','malakò','о senza accento → a'],['сестра́','sistrà','е senza accento → i'],['язы́к','jizỳk','я senza accento → i'])}<p>La <b>ё</b> è sempre accentata, ma spesso viene stampata come una semplice е.</p><h3>Ты o вы</h3><p><b>Ты</b> con amici, parenti e bambini. <b>Вы</b> con tutti gli altri, e vuole il verbo al plurale, anche per una persona sola.</p><h3>Manca «essere»</h3><p>Al presente non si dice: <b>Я Ма́рко</b> = Io sono Marco. Non ci sono neanche gli articoli.</p>`],
+['genere','Genere, plurale, possessivi',`<p>I generi sono tre e si riconoscono quasi sempre dalla fine della parola.</p>${tb(['Genere','Finisce in','Esempio'],['Maschile','consonante, й','дом, музе́й'],['Femminile','а, я','кни́га, семья́'],['Neutro','о, е','окно́, мо́ре'])}<p>Le parole in <b>ь</b> possono essere maschili (день) o femminili (ночь): vanno imparate. <b>Па́па</b> e <b>де́душка</b> sono maschili anche se finiscono in -а.</p><h3>Plurale</h3><p>Maschile e femminile: <b>-ы</b> o <b>-и</b> (столы́, кни́ги). Neutro: <b>-а</b> o <b>-я</b> (о́кна, моря́). Irregolari comuni: брат → бра́тья, друг → друзья́, челове́к → лю́ди, ребёнок → де́ти.</p><h3>Possessivi</h3>${tb(['','M','F','N','Plur.'],['mio','мой','моя́','моё','мои́'],['tuo','твой','твоя́','твоё','твои́'],['nostro','наш','на́ша','на́ше','на́ши'],['vostro','ваш','ва́ша','ва́ше','ва́ши'])}<p><b>Его́</b> (di lui), <b>её</b> (di lei) e <b>их</b> (di loro) non cambiano mai.</p>`],
+['agg','Aggettivi',`<p>L’aggettivo sta di solito prima del nome e concorda con lui.</p>${tb(['','Nuovo','Grande','Blu'],['M','но́вый','большо́й','си́ний'],['F','но́вая','больша́я','си́няя'],['N','но́вое','большо́е','си́нее'],['Plur.','но́вые','больши́е','си́ние'])}<p>Per dire «più» si usa <b>бо́лее</b> + aggettivo, oppure la forma in <b>-ее</b>: краси́вее = più bello. Irregolari: лу́чше (meglio), ху́же (peggio), бо́льше (di più), ме́ньше (di meno).</p>`],
+['numeri','Numeri, ore, età',`<p>Dopo un numero il nome cambia forma:</p>${tb(['Numero','Forma','Esempio'],['1','nominativo singolare','оди́н рубль, оди́н год'],['2, 3, 4','genitivo singolare','два рубля́, два го́да'],['da 5 a 20','genitivo plurale','пять рубле́й, пять лет'])}<p>Nei numeri composti conta l’ultima cifra: два́дцать оди́н рубль, два́дцать два рубля́, два́дцать пять рубле́й.</p><p>«Uno» e «due» hanno il genere: оди́н, одна́, одно́; два (m, n), две (f).</p><h3>Le ore</h3><p>час (l’una), два часа́, пять часо́в. «Alle» si dice <b>в</b>: в пять часо́в.</p><h3>L’età</h3><p>Si usa il dativo: <b>Мне три́дцать лет</b> = Ho trent’anni.</p>`],
+['presente','Verbi al presente',`<p>Un solo presente vale per «leggo» e «sto leggendo». Le coniugazioni sono due.</p>${tb(['','чита́ть','говори́ть'],['я','чита́ю','говорю́'],['ты','чита́ешь','говори́шь'],['он, она́','чита́ет','говори́т'],['мы','чита́ем','говори́м'],['вы','чита́ете','говори́те'],['они́','чита́ют','говоря́т'])}<h3>Verbi irregolari utili</h3>${tb(['','хоте́ть (volere)','мочь (potere)'],['я','хочу́','могу́'],['ты','хо́чешь','мо́жешь'],['он','хо́чет','мо́жет'],['мы','хоти́м','мо́жем'],['вы','хоти́те','мо́жете'],['они́','хотя́т','мо́гут'])}<p>La negazione è <b>не</b> davanti al verbo: я не зна́ю. I verbi in <b>-ся</b> sono riflessivi: я учу́сь, ты у́чишься.</p>`],
+['casi','I sei casi in breve',`<p>In russo la fine del nome dice che ruolo ha nella frase. I casi sono sei.</p>${tb(['Caso','Serve per','стол','кни́га'],['Nominativo','chi fa l’azione','стол','кни́га'],['Accusativo','chi la riceve, verso dove','стол','кни́гу'],['Genitivo','di chi, assenza, quantità','стола́','кни́ги'],['Dativo','a chi','столу́','кни́ге'],['Strumentale','con chi, con che cosa','столо́м','кни́гой'],['Prepositivo','dove, di che cosa si parla','столе́','кни́ге'])}<p>Imparali uno alla volta, nell’ordine in cui li incontri nel percorso.</p>`],
+['acc','Accusativo: l’oggetto',`<p>Risponde a «chi, che cosa?». Cambia davvero solo in due situazioni.</p>${tb(['','Prima','Accusativo'],['Femminile','ры́ба, семья́','ры́бу, семью́'],['Maschile inanimato','борщ','борщ'],['Maschile animato','брат','бра́та'],['Neutro','вино́','вино́'])}<p>Con <b>в</b> e <b>на</b> indica la direzione: Я е́ду в Москву́.</p>`],
+['prep','Prepositivo e verbi di moto',`<p>Il prepositivo dice dove sei. Si usa solo con una preposizione, spesso <b>в</b> (in) o <b>на</b> (su, a). Quasi sempre finisce in <b>-е</b>: в Москве́, на столе́, в па́рке.</p><p>Finisce in <b>-и</b> con i nomi in -ия, -ие e i femminili in -ь: в Росси́и, на пло́щади.</p><h3>Dove sono o dove vado</h3>${tb(['Где? (stato)','Куда́? (moto)'],['Я в Москве́','Я е́ду в Москву́'],['Я на рабо́те','Я иду́ на рабо́ту'],['Я до́ма','Я иду́ домо́й'])}<h3>Andare</h3>${tb(['','A piedi','Con un mezzo'],['Adesso, una direzione','идти́: я иду́','е́хать: я е́ду'],['Di solito, andata e ritorno','ходи́ть: я хожу́','е́здить: я е́зжу'])}`],
+['gen','Genitivo: di, senza, non c’è',`<p>È il caso più usato: possesso, assenza e quantità.</p>${tb(['','Prima','Genitivo'],['Maschile','брат','бра́та'],['Femminile','сестра́, кни́га','сестры́, кни́ги'],['Neutro','окно́','окна́'])}<h3>Avere</h3><p><b>У</b> + genitivo + <b>есть</b>: У меня́ есть брат. Per negare, <b>нет</b> + genitivo: У меня́ нет бра́та.</p>${tb(['Chi','Io ho'],['я','у меня́'],['ты','у тебя́'],['он','у него́'],['она́','у неё'],['мы','у нас'],['вы','у вас'],['они́','у них'])}<p>Vogliono il genitivo anche: без (senza), до (fino a), из (da), о́коло (vicino a), для (per).</p>`],
+['dat','Dativo: a me piace, a me serve',`<p>Risponde a «a chi?». Con il dativo il russo esprime età, gusti, bisogni e sensazioni.</p>${tb(['Chi','A chi'],['я','мне'],['ты','тебе́'],['он','ему́'],['она́','ей'],['мы','нам'],['вы','вам'],['они́','им'])}<p>Мне хо́лодно = ho freddo. Мне нра́вится = mi piace. Мне на́до = devo.</p><p>Nei nomi: maschile e neutro <b>-у</b> (бра́ту), femminile <b>-е</b> (сестре́).</p>`],
+['passato','Passato, futuro e aspetto',`<h3>Passato</h3><p>Togli -ть e aggiungi una desinenza, che segue il genere e non la persona.</p>${tb(['Chi','чита́ть'],['uomo','чита́л'],['donna','чита́ла'],['neutro','чита́ло'],['plurale','чита́ли'])}<h3>Aspetto</h3><p>Quasi ogni verbo ha due forme. L’<b>imperfettivo</b> descrive l’azione in corso o ripetuta, il <b>perfettivo</b> il risultato.</p>${tb(['Imperfettivo','Perfettivo'],['Я чита́л кни́гу (leggevo)','Я прочита́л кни́гу (l’ho finita)'],['Я писа́л письмо́','Я написа́л письмо́'])}<h3>Futuro</h3><p>Imperfettivo: <b>бу́ду</b> + infinito (я бу́ду чита́ть). Perfettivo: si coniuga come un presente ma vale per il futuro (я прочита́ю).</p>${tb(['я','ты','он','мы','вы','они́'],['бу́ду','бу́дешь','бу́дет','бу́дем','бу́дете','бу́дут'])}`],
+['str','Strumentale: con chi, con che cosa',`<p>Indica il mezzo e, con <b>с</b>, la compagnia.</p>${tb(['','Prima','Strumentale'],['Maschile','брат','бра́том'],['Femminile','сестра́','сестро́й'],['Neutro','молоко́','молоко́м'])}<p>ко́фе с молоко́м = caffè col latte; с дру́гом = con un amico; писа́ть ру́чкой = scrivere con la penna.</p><p>Gli auguri usano <b>с</b> + strumentale, perché è sottinteso «mi congratulo per»: С Но́вым го́дом!</p>`]
+];
+// Città. Russia: russo | italiano | lat | lon | fondata | abitanti | indizio per il quiz | da sapere. Resto: russo | italiano | nota
+const CI=[
+{id:'r1',t:'Le due capitali e la Rus’ antica',s:'Dove è nata la Russia',d:`Москва́|Mosca|55.75|37.62|1147, prima citazione|13 milioni|La capitale, con il Cremlino e la Piazza Rossa|La capitale e la città più grande del Paese. La Piazza Rossa si chiamava così già nel Seicento: in russo antico «rosso» voleva dire anche «bello». Le stazioni storiche della metro sembrano palazzi.
+Санкт-Петербу́рг|San Pietroburgo|59.94|30.31|1703|5,6 milioni|Voluta da Pietro il Grande sul Baltico, ospita l’Ermitage|Pietro il Grande la fece costruire su una palude per avvicinarsi all’Europa. È stata capitale per circa due secoli e si è chiamata anche Pietrogrado e Leningrado. A giugno le notti bianche: non fa mai del tutto buio.
+Вели́кий Но́вгород|Velikij Novgorod|58.52|31.27|859, secondo la tradizione|224 mila|Repubblica mercantile del Medioevo|Il nome vuol dire «grande città nuova», ma è fra le più antiche. Nel Medioevo era una repubblica di mercanti. Qui sono state trovate lettere private incise su corteccia di betulla.
+Псков|Pskov|57.82|28.33|903, prima citazione|194 mila|Fortezza di confine a ovest, vicino all’Estonia|Per secoli ha difeso il confine occidentale. Le sue piccole chiese medievali sono patrimonio dell’umanità.
+Смоле́нск|Smolensk|54.78|32.05|863, prima citazione|316 mila|Qui si combatté contro Napoleone nel 1812|Sta sulla strada fra Mosca e l’Occidente, quindi ogni invasione è passata di qui. Conserva lunghi tratti delle mura di inizio Seicento.
+Тверь|Tver’|56.86|35.92|1135|416 mila|Sul Volga, tra Mosca e San Pietroburgo|Rivale di Mosca nel Medioevo. Da qui partì il mercante Afanasij Nikitin, che nel Quattrocento raggiunse l’India e ne scrisse il diario.
+Ту́ла|Tula|54.2|37.62|1146|473 mila|Città dei samovar, delle armi e del pan di zenzero|Un detto russo dice che non si va a Tula col proprio samovar: come portare vasi a Samo. Lì vicino c’è Jasnaja Poljana, la tenuta di Tolstoj.`},
+{id:'r2',t:'L’Anello d’oro',s:'Monasteri e cupole intorno a Mosca',d:`Влади́мир|Vladimir|56.13|40.41|990 o 1108, è discusso|350 mila|Capitale della Rus’ prima di Mosca, con la Porta d’oro|Nel XII secolo contava più di Mosca. La cattedrale della Dormizione, con affreschi di Andrej Rublëv, fece da modello a quella del Cremlino.
+Су́здаль|Suzdal’|56.42|40.45|1024, prima citazione|9 mila|Città museo minuscola, piena di chiese|Una cittadina di nemmeno diecimila abitanti con decine di chiese e cinque monasteri. Niente palazzi alti: sembra ferma nel tempo.
+Яросла́вль|Jaroslavl’|57.63|39.87|1010, secondo la tradizione|578 mila|Sul Volga, è sulla banconota da 1000 rubli|Fondata, si racconta, da Jaroslav il Saggio dopo aver ucciso un orso: l’orso è ancora nello stemma.
+Се́ргиев Поса́д|Sergiev Posad|56.3|38.13|XIV secolo, dal monastero|100 mila|Il monastero più importante della Chiesa russa|È cresciuta intorno al monastero della Trinità di San Sergio, il cuore dell’ortodossia russa. È anche legata ai primi laboratori di matrioske.`},
+{id:'r3',t:'Lungo il Volga',s:'Il fiume più lungo d’Europa',d:`Ни́жний Но́вгород|Nižnij Novgorod|56.33|44.0|1221|1,2 milioni|In epoca sovietica si chiamava Gor’kij|Dove l’Oka entra nel Volga. Era famosa per la sua fiera. Dal 1932 al 1990 portò il nome dello scrittore Gor’kij, che era nato qui, e a lungo fu chiusa agli stranieri.
+Каза́нь|Kazan’|55.8|49.11|circa 1005|1,3 milioni|Capitale dei tatari: moschea e cattedrale nello stesso Cremlino|È la capitale del Tatarstan, dove si parla anche tataro. Ivan il Terribile la conquistò nel 1552. Nel suo Cremlino convivono una cattedrale e una grande moschea.
+Сама́ра|Samara|53.2|50.15|1586|1,2 milioni|Capitale di riserva nel 1941, con il bunker di Stalin|Nel 1941 il governo sovietico si preparò a trasferirsi qui: resta un bunker costruito per Stalin. Qui si costruiscono i razzi Sojuz.
+Сара́тов|Saratov|51.53|46.03|1590|901 mila|Vicino a qui atterrò Gagarin nel 1961|Jurij Gagarin studiò qui e imparò a volare. Per caso, dopo il primo volo nello spazio, atterrò proprio in questa regione.
+Волгогра́д|Volgograd|48.71|44.51|1589|1 milione|Si chiamava Stalingrado|Qui, fra il 1942 e il 1943, si combatté la battaglia di Stalingrado, una svolta della guerra. La ricorda una statua di 85 metri, «La Madre Patria chiama».
+А́страхань|Astrachan’|46.35|48.04|1558|476 mila|Sul delta del Volga, famosa per il caviale|È dove il Volga si apre verso il mar Caspio. Celebre per il caviale, le angurie e i fiori di loto che sbocciano nel delta.`},
+{id:'r4',t:'Il Sud',s:'Mar Nero, Don e Caucaso',d:`Росто́в-на-Дону́|Rostov sul Don|47.24|39.71|1749|1,1 milioni|La porta del Caucaso, terra dei cosacchi|Il nome dice «sul Don» per distinguerla dall’altra Rostov, vicino a Jaroslavl’. È il centro della terra dei cosacchi del Don.
+Краснода́р|Krasnodar|45.04|38.98|1793|1,1 milioni|Fino al 1920 era Ekaterinodar, «dono di Caterina»|Caterina II donò queste terre ai cosacchi. Dopo la rivoluzione il «dono di Caterina» diventò «dono rosso».
+Со́чи|Soči|43.6|39.73|1838|466 mila|Palme sul mar Nero e Olimpiadi invernali 2014|Il mare dei russi: clima quasi subtropicale, palme e tè coltivato in collina. A un’ora ci sono le piste da sci delle Olimpiadi del 2014.
+Воро́неж|Voronež|51.66|39.2|1586|1 milione|Qui Pietro il Grande costruì la prima flotta|È lontana dal mare, eppure la flotta russa è cominciata qui: a fine Seicento Pietro il Grande vi costruì le navi per scendere il Don.
+Дербе́нт|Derbent|42.06|48.29|fortezza del VI secolo|125 mila|La città più antica di Russia, sul Caspio|Una fortezza persiana chiude il passaggio fra le montagne del Caucaso e il Caspio. Si trova nel Daghestan ed è patrimonio dell’umanità.`},
+{id:'r5',t:'Il Nord e il Baltico',s:'Porti, ghiaccio e ambra',d:`Калинингра́д|Kaliningrad|54.71|20.51|1255|490 mila|Era Königsberg, la città di Kant|Separata dal resto della Russia, tra Polonia e Lituania. Era la tedesca Königsberg fino alla Seconda guerra mondiale. Nella regione si trova la maggior parte dell’ambra del mondo.
+Му́рманск|Murmansk|68.97|33.08|1916|270 mila|La città più grande oltre il Circolo polare artico|Il porto non gela mai, grazie alla corrente del Golfo. D’inverno il sole non sorge per circa quaranta giorni. Da qui partono i rompighiaccio nucleari.
+Арха́нгельск|Arcangelo|64.54|40.54|1584|301 mila|Il porto principale prima di San Pietroburgo|È una delle poche città russe con un vero nome italiano. Prima che nascesse San Pietroburgo, il commercio via mare con l’Europa passava dal suo porto sul mar Bianco.
+Петрозаво́дск|Petrozavodsk|61.79|34.35|1703|235 mila|Capitale della Carelia, sul lago Onega|Il nome vuol dire «fabbrica di Pietro». Da qui si va all’isola di Kiži, con la sua chiesa di legno a 22 cupole.`},
+{id:'r6',t:'Gli Urali',s:'Tra Europa e Asia',d:`Екатеринбу́рг|Ekaterinburg|56.84|60.6|1723|1,5 milioni|Qui furono uccisi i Romanov nel 1918|Al confine fra Europa e Asia. Qui nel luglio 1918 fu uccisa la famiglia dell’ultimo zar. In epoca sovietica si chiamava Sverdlovsk.
+Пермь|Perm’|58.01|56.23|1723|1 milione|Dà il nome a un periodo geologico|Il periodo Permiano prende il nome da questa regione. La città ha una grande tradizione di balletto e qui crebbe Djagilev, il creatore dei Balletti russi.
+Челя́бинск|Čeljabinsk|55.16|61.4|1736|1,2 milioni|Il meteorite del 2013|Il 15 febbraio 2013 un meteorite esplose nel cielo e ruppe migliaia di finestre. Nella guerra produceva così tanti carri armati che la chiamavano «Tankograd».
+Уфа́|Ufa|54.74|55.97|1574|1,1 milioni|Capitale della Baschiria, qui crebbe Nureyev|È la capitale del Baškortostan, terra del miele selvatico. Qui Rudolf Nureyev cominciò a studiare danza.`},
+{id:'r7',t:'La Siberia',s:'Lungo la Transiberiana',d:`Тюме́нь|Tjumen’|57.15|65.53|1586|847 mila|La prima città russa in Siberia, oggi del petrolio|Fu il primo insediamento russo in Siberia. Oggi vive di petrolio e gas ed è conosciuta per le terme calde all’aperto, anche in pieno inverno.
+Омск|Omsk|54.99|73.37|1716|1,1 milioni|Dostoevskij vi scontò i lavori forzati|Dostoevskij passò qui quattro anni di prigione e li raccontò nelle «Memorie da una casa di morti».
+Новосиби́рск|Novosibirsk|55.03|82.92|1893|1,6 milioni|La terza città della Russia, nata con la Transiberiana|Nacque intorno al ponte della ferrovia sul fiume Ob’ e in un secolo è diventata la terza città russa. Vicino c’è Akademgorodok, la cittadella della scienza.
+Томск|Tomsk|56.49|84.95|1604|557 mila|La prima università della Siberia|Una città di studenti, famosa per le case di legno intagliate come pizzi. La Transiberiana la evitò, e fu la vicina Novosibirsk a crescere.
+Красноя́рск|Krasnojarsk|56.01|92.87|1628|1,2 milioni|Sul fiume Enisej, con le rocce Stolby|Sul grande fiume Enisej. Appena fuori ci sono gli Stolby, pilastri di roccia che gli abitanti scalano per tradizione, anche senza corda.
+Нори́льск|Noril’sk|69.35|88.2|1935|175 mila|Miniere di nichel nell’Artico, senza strade verso il resto del Paese|Costruita dai prigionieri del Gulag intorno a enormi miniere di nichel. Ci si arriva solo in aereo o in nave.
+Ирку́тск|Irkutsk|52.29|104.28|1661|617 mila|Il punto di partenza per il lago Bajkal|A circa 70 km dal Bajkal, il lago più profondo del mondo. Nell’Ottocento i nobili decabristi in esilio ne fecero un centro di cultura.
+Ула́н-Удэ́|Ulan-Udė|51.83|107.58|1666|437 mila|Buddhismo e una gigantesca testa di Lenin|È la capitale della Buriazia, terra di buddhismo. In piazza c’è la testa di Lenin più grande del mondo, alta quasi otto metri.`},
+{id:'r8',t:'L’Estremo Oriente',s:'Fino al Pacifico',d:`Яку́тск|Jakutsk|62.03|129.73|1632|355 mila|La grande città più fredda del mondo|A gennaio la media è intorno ai 40 gradi sotto zero. Gli edifici stanno su piloni, perché il terreno sotto è sempre ghiacciato.
+Хаба́ровск|Chabarovsk|48.48|135.08|1858|617 mila|Sul fiume Amur, vicino alla Cina|Sorge sull’Amur, a poca distanza dal confine cinese. Il suo lungo ponte ferroviario è sulla banconota da 5000 rubli.
+Владивосто́к|Vladivostok|43.12|131.89|1860|604 mila|Il capolinea della Transiberiana|Il nome significa «domina l’Oriente». La ferrovia da Mosca arriva qui dopo 9288 km e circa una settimana di viaggio. È più vicina a Tokyo che a Mosca.
+Магада́н|Magadan|59.57|150.8|1929|90 mila|La porta della Kolyma e dei suoi Gulag|Da qui i prigionieri venivano mandati nelle miniere della Kolyma. Li ricorda un grande monumento, la «Maschera del dolore».
+Петропа́вловск-Камча́тский|Petropavlovsk-Kamčatskij|53.02|158.65|1740|165 mila|Tra i vulcani della Kamčatka|Guarda vulcani attivi e l’oceano Pacifico. Nessuna strada la collega al resto della Russia. Quando qui è mezzanotte, a Mosca sono le tre del pomeriggio.`},
+{id:'w1',t:'Le città italiane in russo',s:'Come chiamano casa nostra',d:`Рим|Roma|Una sillaba sola. «A Roma» si dice в Ри́ме. Mosca si è definita a lungo «la terza Roma», dopo Costantinopoli.
+Мила́н|Milano|Perde la o finale, come molti nomi italiani maschili in russo.
+Вене́ция|Venezia|San Pietroburgo è soprannominata «la Venezia del Nord».
+Флоре́нция|Firenze|Viene dal latino Florentia, non dall’italiano. Dostoevskij vi finì di scrivere «L’idiota».
+Неа́поль|Napoli|È maschile. Gor’kij visse per anni lì vicino, a Capri.
+Тури́н|Torino|Simile al nome piemontese, Turin. Si pronuncia con l’accento sulla i.
+Ге́нуя|Genova|Attento all’accento: cade sulla prima sillaba, come in italiano.
+Боло́нья|Bologna|Il gruppo «gn» diventa нь.
+Пале́рмо|Palermo|Non si declina: resta uguale in tutti i casi.
+Ба́ри|Bari|Molto nota ai russi: custodisce le reliquie di san Nicola, meta di pellegrini ortodossi.
+Веро́на|Verona|Uguale all’italiano, e si declina: в Веро́не.
+Пи́за|Pisa|«La torre di Pisa» è Пиза́нская ба́шня.`},
+{id:'w2',t:'Capitali d’Europa',s:'Alcune sorprendono',d:`Пари́ж|Parigi|La ж finale si pronuncia š.
+Ло́ндон|Londra|Più vicino all’inglese che all’italiano.
+Берли́н|Berlino|Le truppe russe vi entrarono già nel 1760, durante la guerra dei Sette anni.
+Ве́на|Vienna|In russo ве́на vuol dire anche «vena».
+Мадри́д|Madrid|La д finale si pronuncia t.
+Лиссабо́н|Lisbona|Con la doppia s.
+Афи́ны|Atene|È plurale, come in greco antico: в Афи́нах.
+Пра́га|Praga|Uguale all’italiano.
+Варша́ва|Varsavia|Come in polacco, Warszawa.
+Хе́льсинки|Helsinki|Tra il 1809 e il 1917 la Finlandia fece parte dell’Impero russo.
+Ки́ев|Kiev|È la capitale dell’Ucraina. In ucraino si dice Kyjiv. Nel Medioevo fu il centro della Rus’ di Kiev.
+Минск|Minsk|È la capitale della Bielorussia.`},
+{id:'w3',t:'Il mondo',s:'Dall’Asia all’America',d:`Нью-Йо́рк|New York|Il quartiere di Brighton Beach, a Brooklyn, è chiamato «Little Odessa» per i tanti abitanti che parlano russo.
+Пеки́н|Pechino|I treni diretti da Mosca impiegavano circa sei giorni.
+То́кио|Tokyo|Non si declina.
+Стамбу́л|Istanbul|Nelle cronache russe antiche era Царьгра́д, «la città dell’imperatore».
+Иерусали́м|Gerusalemme|Si scrive con ие all’inizio, dal greco.
+Каи́р|Il Cairo|L’accento cade sulla seconda sillaba.
+Тбили́си|Tbilisi|Capitale della Georgia. Non si declina.
+Ташке́нт|Tashkent|Capitale dell’Uzbekistan. Il nome significa «città di pietra».
+Ерева́н|Erevan|Capitale dell’Armenia, tra le città più antiche del mondo ancora abitate.
+Де́ли|Delhi|Non si declina: resta uguale in tutti i casi.`}
+];
+{
+const $=i=>document.getElementById(i),AC='\u0301',app=$('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const bare=s=>s.replaceAll(AC,''),shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// ---------- pronuncia: regole russe → grafia per italiani ----------
+const V='аеёиоуыэюя',VCD={б:'п',в:'ф',г:'к',д:'т',ж:'ш',з:'с'},VCL={п:'б',ф:'в',к:'г',т:'д',ш:'ж',с:'з'};
+const CLIT={не:'ni',ни:'ni',по:'pa',до:'da',от:'at',без:'biz',со:'sa',во:'va',но:'no'};
+const EXC=[[/здра(́?)вств/,'здра$1ств'],[/^кафе/,'кафэ'],[/пожа(́?)луйста/,'пожа$1лста'],[/^что/,'што'],[/коне(́?)чно/,'коне$1шно'],[/ску(́?)чно/,'ску$1шно'],[/со(́?)лнце/,'со$1нце'],[/се(́?)рдце/,'се$1рце'],[/по(́?)здно/,'по$1зно'],[/сего(́?)дня/,'сево$1дня'],[/ться$|тся$/,'ца'],[/^сч/,'щ']];
+const CN={б:'b',в:'v',г:'g',д:'d',ж:'ž',з:'z',й:'j',к:'k',л:'l',м:'m',н:'n',п:'p',р:'r',с:'s',т:'t',ф:'f',х:'kh',ц:'ts',ч:'č',ш:'š',щ:'šš'};
+const GR={a:'à',e:'è',i:'ì',o:'ò',u:'ù',y:'ỳ'};
+const word=(w,next)=>{
+ if(w==='из'||w==='без')return(w==='из'?'i':'bi')+('пфктшсхцчщ'.includes(next||'_')?'s':'z');
+ if(CLIT[w])return CLIT[w];
+ for(const [a,b] of EXC)w=w.replace(a,b);
+ if(!/мно́?го$|до́?рого$/.test(w))w=w.replace(/([ео]́?)го(́?)$/,'$1во$2');
+ let c=[],st=-1;for(const x of w){if(x===AC)st=c.length-1;else c.push(x)}
+ const nv=c.filter(x=>V.includes(x)).length;if(c.includes('ё'))st=c.indexOf('ё');const mono=nv===1;if(mono)st=c.findIndex(x=>V.includes(x));
+ // assimilazione da destra a sinistra
+ const nx=i=>{let j=i+1;while(c[j]==='ь'||c[j]==='ъ')j++;return j<c.length?c[j]:nv?'#':next||''};
+ for(let i=c.length-1;i>=0;i--){const n=nx(i);if(VCD[c[i]]&&(n==='#'||'пфктшсхцчщ'.includes(n||'_')))c[i]=VCD[c[i]];else if(VCL[c[i]]&&n&&'бгджз'.includes(n))c[i]=VCL[c[i]]}
+ let o='';c.forEach((x,i)=>{const p=c[i-1],S=i===st||st<0,last=i===c.length-1;
+  if(!V.includes(x)){if(x==='ь'||x==='ъ'){if(!'шжчщ'.includes(p)&&!V.includes(c[i+1]||'_')&&x==='ь')o+='’';else if(V.includes(c[i+1]||'_')&&!'шжчщ'.includes(p))o+='’'}else o+=CN[x]||x;return}
+  const hard=p&&'шжц'.includes(p),pal=p&&'чщ'.includes(p),start=!p||V.includes(p)||p==='ь'||p==='ъ';let r;
+  if(S)r={а:'a',о:'o',у:'u',ы:'y',э:'e',и:hard?'y':'i',я:'ja',ю:'ju',ё:hard||pal?'o':'jo',е:hard||pal?'e':'je'}[x];
+  else r={а:pal&&!last?'i':'a',о:'a',у:'u',ы:'y',э:'e',и:hard?'y':'i',ю:'ju',я:last?'ja':start?'ji':'i',е:hard?(last?'e':'y'):last?(pal?'e':'je'):start?'ji':'i'}[x];
+  if(i===st&&!mono)r=r.replace(/[aeiouy]$/,m=>GR[m]);o+=r});
+ return o};
+const tr=s=>{const t=s.toLowerCase().match(/[а-яё\u0301]+|[^а-яё\u0301]+/g)||[];return t.map((x,i)=>/[а-яё]/.test(x)?word(x,(t[i+2]||'')[0]):x).join('')};
+// ---------- contenuti ----------
+const L=[],I=new Map();
+U.forEach((u,ui)=>{u.i=ui;u.l.forEach(l=>{l.u=u;l.n=L.length;L.push(l);l.w=l.d.split('\n').map(r=>{const p=r.split('|');
+ const it=l.k==='L'?{id:'L:'+p[0],k:'L',ru:p[0],p:p[1],h:p[2],ex:p[3],it:p[4],l}:{id:bare(p[0]).toLowerCase(),k:p[0].trim().split(/\s+/).length>2?'F':'P',ru:p[0],it:p[1],p:tr(p[0]),l};
+ if(!I.has(it.id))I.set(it.id,it);return I.get(it.id)})});
+ const x={id:'x'+ui,t:'Capolinea',s:'Prova finale su tutta la linea',x:1,u,n:L.length,w:[...new Set(u.l.flatMap(l=>l.w))]};L.push(x);u.l.push(x)});
+const cu={t:'Città',c:'#8a4b2a',i:null,l:CI};
+CI.forEach((l,n)=>{l.u=cu;l.n=0;l.ci=n;l.k='C';l.w=l.d.split('\n').map(r=>{const p=r.split('|'),b={id:'C:'+bare(p[0]),k:'C',ru:p[0],it:p[1],p:tr(p[0]),l};Object.assign(b,p.length>3?{lat:+p[2],lon:+p[3],y:p[4],ab:p[5],q:p[6],f:p[7]}:{f:p[2]});I.set(b.id,b);return b})});
+const show=i=>i.k==='L'?i.ru+' '+i.ru.toLowerCase():S.set.ac?i.ru:bare(i.ru);
+// ---------- dati salvati ----------
+const KEY='russo-app-1';let S={done:{},srs:{},days:{},goal:40,set:{tr:true,ac:true,snd:true,free:false}};
+const merge=o=>{if(!o||typeof o!=='object')return false;const ob=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};S={done:ob(o.done),srs:ob(o.srs),days:ob(o.days),goal:[20,40,80].includes(o.goal)?o.goal:40,set:{...S.set,...ob(o.set)}};return true};
+try{merge(JSON.parse(localStorage.getItem(KEY)))}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+try{navigator.storage?.persist?.().catch?.(()=>{})}catch{}
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const xp=d=>+S.days[d]||0,streak=()=>{let n=0,i=xp(day())?0:-1;while(xp(day(i))){n++;i--}return n};
+const GAP=[0,1,3,7,14,30,60,120];
+const due=()=>Object.entries(S.srs).filter(([k,v])=>I.has(k)&&v[1]<=day()).sort((a,b)=>a[1][1]<b[1][1]?-1:1).map(([k])=>I.get(k));
+const grade=(it,ok)=>{const o=S.srs[it.id],b=ok?Math.min((o?o[0]:0)+1,7):1;S.srs[it.id]=[b,day(GAP[b])]};
+const open=l=>S.set.free||l.n===0||!!S.done[l.id]||!!S.done[L[l.n-1].id];
+const next=()=>L.find(l=>!S.done[l.id]);
+// ---------- audio ----------
+let voice=null;const pick=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^ru/i.test(x.lang));voice=v.find(x=>/milena|premium|enhanced/i.test(x.name+x.voiceURI))||v[0]||null}catch{}};
+try{pick();speechSynthesis.addEventListener('voiceschanged',pick)}catch{}
+const say=(t,slow)=>{try{pick();if(!voice){toast('Manca una voce russa. Su iPhone: Impostazioni, Accessibilità, Contenuto letto, Voci, Russo.');return}const u=new SpeechSynthesisUtterance(bare(t).replace(/…/g,''));u.lang='ru-RU';u.voice=voice;u.rate=slow?.5:.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch{toast('L’audio non è disponibile qui.')}};
+const sound=(i,slow)=>say(i.k==='L'?i.ex:i.ru,slow);
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4500)};
+const ico={city:'M4 20h16M6 20V9l5-4v15M11 20h7v-9h-7M14 14h1M14 17h1M8.500 12v.1M8.500 16v.1',path:'M6 4v16M6 8h12M6 16h12',rev:'M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5',words:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6',gram:'M4 19 10 5h1l6 14M6.5 14h8M19 8v3M19 15v.1',me:'M5 20V11M12 20V4M19 20v-6',spk:'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',x:'M6 6l12 12M18 6 6 18',ok:'M5 13l5 5L19 7',lock:'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z',back:'M15 5l-7 7 7 7',go:'M9 5l7 7-7 7'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ico[n]}"/></svg>`;
+// ---------- schermate ----------
+let tab='path',ct=null,cq='',openU=null,query='',gr=null;
+const nav=()=>{const n=due().length;$('nav').innerHTML=[['path','Percorso'],['rev','Ripasso'],['words','Parole'],['city','Città'],['gram','Regole'],['me','Profilo']].map(([k,t])=>`<button data-a="tab" data-v="${k}" ${tab===k?'aria-current="page"':''}>${ic(k)}<span>${t}</span>${k==='rev'&&n?`<b>${n>99?'99+':n}</b>`:''}</button>`).join('')};
+const setC=c=>{document.documentElement.style.setProperty('--c',c);document.querySelector('meta[name=theme-color]').content=c};
+const V_={
+path(){const l=next()||L[L.length-1],u=l.u,all=!next();setC(u.c);if(openU===null)openU=u.i;const st=streak(),x=xp(day());
+ return `<header><div class="w"><div class="top"><span>${st?`${st} ${st===1?'giorno':'giorni'} di fila`:'Inizia oggi la tua serie'}</span><span>${x} / ${S.goal} punti</span></div>
+ <p class="ann" lang="ru">${all?'Коне́чная!':'Сле́дующая ста́нция'}</p><h1>${all?'Hai finito il percorso':l.t}</h1><p class="sub">${all?'Continua con il ripasso: è lì che le parole restano.':`${u.t}. ${l.s}`}</p>
+ <div class="rail">${u.l.map(k=>`<i class="${S.done[k.id]?'d':k===l?'n':''}"></i>`).join('')}</div>
+ <button class="go" data-a="${all?'review':'start'}" data-v="${l.id}">${all?'Ripassa':'Parti'}</button></div></header>
+ <main class="w">${U.map(u=>{const d=u.l.filter(l=>S.done[l.id]).length,o=openU===u.i;return `<section class="line" style="--l:${u.c}"><button class="lh" data-a="unit" data-v="${u.i}" aria-expanded="${o}"><em>${u.i+1}</em><span><b>${u.t}</b><small>${d} di ${u.l.length} fermate</small></span></button>
+ ${o?`<ol>${u.l.map(l=>`<li class="${S.done[l.id]?'d':''}${l.x?' x':''}"><button data-a="start" data-v="${l.id}" ${open(l)?'':'disabled'}><span><b>${l.t}</b><small>${l.s}</small></span>${S.done[l.id]?`<em>${S.done[l.id]}%</em>`:open(l)?'':ic('lock')}</button></li>`).join('')}</ol><button class="gl" data-a="gram" data-v="${u.g}">Regola: ${G.find(g=>g[0]===u.g)[1]}</button>`:''}</section>`}).join('')}</main>`},
+rev(){setC('#2b2f33');const d=due(),n=Object.keys(S.srs).length,bx=[0,0,0];Object.values(S.srs).forEach(v=>bx[v[0]<3?0:v[0]<5?1:2]++);const w=[...I.values()].filter(i=>S.srs[i.id]?.[0]===1);
+ return `<header><div class="w"><h1>Ripasso</h1><p class="sub">Ogni parola torna proprio quando stai per dimenticarla: dopo 1 giorno, poi 3, 7, 14, 30.</p><p class="num">${d.length}</p><p class="sub">${d.length===1?'parola da ripassare oggi':'parole da ripassare oggi'}</p><button class="go" data-a="review" ${d.length?'':'disabled'}>${d.length?'Ripassa ora':n?'Tutto fatto per oggi':'Completa la prima lezione'}</button></div></header>
+ <main class="w"><h2>La tua memoria</h2>${[['Nuove',bx[0],'#d52b1e'],['In consolidamento',bx[1],'#c9560a'],['Solide',bx[2],'#1f8a4c']].map(([t,v,c])=>`<div class="mem"><span>${t}</span><b>${v}</b><div><i style="width:${n?v/n*100:0}%;background:${c}"></i></div></div>`).join('')}
+ <h2>Allenamento libero</h2><div class="btns"><button data-a="drill" data-v="listen" ${n>3?'':'disabled'}>Solo ascolto</button><button data-a="drill" data-v="type" ${n>3?'':'disabled'}>Solo scrittura</button><button data-a="drill" data-v="weak" ${w.length>3?'':'disabled'}>Parole deboli (${w.length})</button></div>${n>3?'':'<p class="mut">Si sblocca quando hai imparato qualche parola.</p>'}</main>`},
+words(){setC('#0a6ebd');return `<header class="sm"><div class="w"><h1>Parole e frasi</h1><input id="q" type="search" placeholder="Cerca in russo o in italiano" value="${esc(query)}" autocomplete="off"></div></header><main class="w" id="wl">${wl()}</main>`},
+city(){setC(cu.c);if(ct){const i=I.get(ct),all=CI.flatMap(l=>l.w),k=all.indexOf(i),nx=all[(k+1)%all.length];
+ return `<header class="sm"><div class="w"><button class="bk" data-a="city" data-v="">${ic('back')}Città</button><p class="ru ${i.ru.length>14?'s':i.ru.length>9?'m':''}" lang="ru">${show(i)}</p><p class="sub">${S.set.tr?esc(i.p)+' · ':''}${esc(i.it)}</p>${i.lat?map(i):''}</div></header>
+ <main class="w"><div class="spk"><button data-a="say" data-v="${esc(i.id)}" aria-label="Ascolta">${ic('spk')}</button><button data-a="says" data-v="${esc(i.id)}">Lento</button></div>${i.y?`<div class="ck"><div><small>Fondata</small><b>${i.y}</b></div><div><small>Abitanti (circa, 2021)</small><b>${i.ab}</b></div></div>`:''}<p class="cf">${esc(i.f)}</p><div class="btns end"><button data-a="city" data-v="${esc(nx.id)}">Prossima: ${esc(nx.it)}</button></div></main>`}
+ return `<header class="sm"><div class="w"><h1>Città</h1><p class="sub">${CI.flatMap(l=>l.w).filter(i=>i.lat).length} città russe da ovest a est, ciascuna nella sua posizione reale. Il Paese attraversa 11 fusi orari.</p>${map()}<input id="cq" type="search" placeholder="Cerca una città" aria-label="Cerca una città" value="${esc(cq)}" autocomplete="off"></div></header><main class="w" id="cl">${cl()}</main>`},
+gram(){setC('#7d2a87');if(gr){const g=G.find(x=>x[0]===gr);return `<header class="sm"><div class="w"><button class="bk" data-a="gram" data-v="">${ic('back')}Regole</button><h1>${g[1]}</h1></div></header><main class="w pr">${g[2]}</main>`}
+ return `<header class="sm"><div class="w"><h1>Regole</h1><p class="sub">La grammatica che serve, in una pagina per argomento.</p></div></header><main class="w"><div class="list">${G.map(g=>`<button data-a="gram" data-v="${g[0]}">${g[1]}</button>`).join('')}</div></main>`},
+me(){setC('#0e7c6b');const st=streak(),m=Math.max(S.goal,...[...Array(7)].map((_,i)=>xp(day(i-6)))),tot=Object.values(S.days).reduce((a,b)=>a+(+b||0),0);
+ const sw=(k,t,s)=>`<button class="sw" role="switch" aria-checked="${!!S.set[k]}" data-a="set" data-v="${k}"><span><b>${t}</b><small>${s}</small></span><i></i></button>`;
+ return `<header><div class="w"><h1>Profilo</h1><div class="kp"><div><b>${st}</b><span>${st===1?'giorno':'giorni'} di fila</span></div><div><b>${Object.keys(S.srs).filter(k=>I.has(k)).length}</b><span>parole viste</span></div><div><b>${tot}</b><span>punti totali</span></div></div>
+ <div class="wk">${[...Array(7)].map((_,i)=>{const d=day(i-6),v=xp(d);return `<div><span>${v||''}</span><i class="${v>=S.goal?'ok':''}" style="height:${Math.max(3,v/m*84)}px"></i><small>${new Date(d+'T12:00').toLocaleDateString('it-IT',{weekday:'short'})}</small></div>`}).join('')}</div></div></header>
+ <main class="w"><h2>Obiettivo al giorno</h2><div class="seg">${[[20,'Leggero'],[40,'Normale'],[80,'Intenso']].map(([v,t])=>`<button data-a="goal" data-v="${v}" aria-pressed="${S.goal===v}"><b>${v}</b>${t}</button>`).join('')}</div>
+ <h2>Impostazioni</h2>${sw('tr','Mostra la pronuncia','Spegnila quando leggi bene il cirillico')}${sw('ac','Mostra gli accenti','I testi russi veri non li hanno')}${sw('snd','Esercizi di ascolto','Spegnili se non puoi sentire l’audio')}${sw('free','Sblocca tutte le fermate','Se sai già un po’ di russo')}
+ <div class="btns"><button data-a="test">Prova la voce russa</button></div>
+ <h2>Copia di sicurezza</h2><p class="mut">I progressi restano su questo dispositivo. Copia il codice e incollalo nelle Note per non perderli.</p><div class="btns"><button data-a="exp">Copia il codice</button><button data-a="imp">Ripristina</button></div><div id="bk"></div></main>`}};
+const row=i=>`<button class="row" data-a="say" data-v="${esc(i.id)}"><span lang="ru">${show(i)}</span><small>${S.set.tr?esc(i.p):''}</small><span class="it">${esc(i.k==='L'?i.h:i.it)}</span>${ic('spk')}</button>`;
+const wl=()=>{const q=bare(query.trim().toLowerCase()).replaceAll('ё','е'),hit=i=>!q||(bare(i.ru)+' '+i.it+' '+i.p).toLowerCase().replaceAll('ё','е').includes(q);
+ return U.map(u=>{const w=[...new Set(u.l.filter(l=>!l.x).flatMap(l=>l.w))].filter(i=>i.l.u===u&&hit(i));return w.length?`<h2 style="color:${u.c}" class="uh">${u.t}</h2>${w.map(row).join('')}`:''}).join('')||'<p class="mut">Nessun risultato.</p>'};
+const map=on=>{const X=l=>(l-17)/146*340,Y=l=>(71.5-l)/31*132,lb={'C:Москва':[-28,42,'middle'],'C:Новосибирск':[0,13,'middle'],'C:Якутск':[0,-7,'middle'],'C:Владивосток':[-7,4,'end'],'C:Мурманск':[7,3,'start']};
+ return `<svg class="mp" viewBox="0 0 340 136" role="img" aria-label="Posizione delle città russe">${CI.flatMap(l=>l.w).filter(i=>i.lat).map(i=>{const x=X(i.lon),y=Y(i.lat),o=on===i,t=on?o&&[0,y<20?20:-12,x<60?'start':x>280?'end':'middle']:lb[i.id];return `${!on&&i.id==='C:Москва'?`<path d="M${x} ${y}l-24 30" stroke="#fff" stroke-width="1.5"/>`:''}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${o?7:3}" opacity="${on&&!o?.45:1}"/>${t?`<text x="${(x+t[0]).toFixed(1)}" y="${(y+t[1]).toFixed(1)}" text-anchor="${t[2]}">${i.it}</text>`:''}`}).join('')}</svg>`};
+const cl=()=>{const q=bare(cq.trim().toLowerCase());return CI.map(l=>{const w=l.w.filter(i=>!q||(bare(i.ru)+' '+i.it+' '+i.p).toLowerCase().includes(q));if(!w.length)return '';const d=S.done[l.id];
+ return `<h2>${l.t}</h2><p class="mut">${l.s}</p>${w.map(i=>`<button class="row" data-a="city" data-v="${esc(i.id)}"><span lang="ru">${show(i)}</span><span class="it">${esc(i.it)}</span>${ic('go')}</button>`).join('')}${q?'':`<div class="btns"><button data-a="start" data-v="${l.id}">${d?`Rifai il quiz (${d}%)`:'Impara e fai il quiz'}</button></div>`}`}).join('')||'<p class="mut">Nessun risultato.</p>'};
+const draw=()=>{app.innerHTML=V_[tab]();nav();$('nav').hidden=false;app.className='';scrollTo(0,0)};
+// ---------- sessione ----------
+let Z=null,cy=0;
+const canType=i=>i.k!=='L'&&/^[а-яё]{2,10}$/i.test(bare(i.ru));
+const toks=s=>s.replace(/[.,!?…]/g,'').split(/\s+/).filter(Boolean);
+const canBuild=i=>i.k==='F';
+const hear=()=>S.set.snd&&!!voice&&!Z?.mute;
+const start=l=>{const w=l.w,q=[];setC(l.u.c);
+ if(l.k==='C'){for(let a=0;a<w.length;a+=3){const g=w.slice(a,a+3);g.forEach(i=>q.push({t:'card',i}));shuf(g).forEach((i,n)=>q.push({t:i.q?'clue':n%2?'it':'ru',i}))}
+  if(w.length>3)q.push({t:'pair',w:shuf(w).slice(0,5)});shuf(w).forEach((i,n)=>q.push({t:n%3===0&&canType(i)?'type':n%3===1?'ear':'ru',i}))}
+ else if(l.x){shuf(w).slice(0,15).forEach((i,n)=>q.push({t:hard(i,n),i}))}
+ else{if(l.k==='D')q.push({t:'dlg',l});
+  for(let a=0;a<w.length;a+=3){const g=w.slice(a,a+3);if(l.k!=='D')g.forEach(i=>q.push({t:'card',i}));shuf(g).forEach((i,n)=>q.push({t:l.k==='D'?'build':n%2?'it':'ru',i}))}
+  if(l.k!=='D'){const m=shuf(w).slice(0,5);if(m.length>3)q.push({t:'pair',w:m})}
+  shuf(w).forEach((i,n)=>q.push({t:l.k==='D'?'ear':hard(i,n),i}))}
+ go_(q,l)};
+const hard=(i,n)=>i.k==='L'?(n%2?'ru':'it'):canBuild(i)?(n%3===2?'ear':'build'):n%3===0&&canType(i)?'type':n%3===1?'ear':'it';
+const go_=(q,l,back)=>{Z={q,l,k:0,ok:0,n:0,miss:new Set,tot:q.length,back:back||tab};$('nav').hidden=true;step()};
+const review=(list,mode)=>{setC('#2b2f33');go_(list.slice(0,20).map((i,n)=>{const b=S.srs[i.id]?.[0]||1;let t=mode==='listen'?'ear':mode==='type'?'type':b<2?'ru':b<3?'it':hard(i,n);if(t==='type'&&!canType(i))t=canBuild(i)?'build':'it';return{t,i}}),null,'rev')};
+const others=(i,key,n=3)=>{const seen=new Set([i[key]]),out=[],add=p=>{for(const x of shuf(p)){if(out.length>=n)return;if(x.k===i.k&&!seen.has(x[key])&&x.it!==i.it){seen.add(x[key]);out.push(x)}}};add(i.l.w);add(i.l.u.l.flatMap(l=>l.w));if(out.length<n)add([...I.values()].filter(x=>x.l.n<=i.l.n+12));add([...I.values()]);return out};
+const frame=(b,f='')=>{app.className='ses';app.innerHTML=`<div class="sh"><button data-a="quit" aria-label="Esci">${ic('x')}</button><div class="pg"><i style="width:${Z.k/Z.q.length*100}%"></i></div></div><div class="sb w">${b}</div><div class="sf"><div class="w" id="ft">${f}</div></div>`;scrollTo(0,0)};
+const big=(i,sz='')=>`<p class="ru ${sz||(i.ru.length>22?'s':i.ru.length>11?'m':'')}" lang="ru">${show(i)}</p>`;
+const spk=`<div class="spk"><button data-a="snd" aria-label="Ascolta">${ic('spk')}</button><button data-a="slow">Lento</button></div>`;
+const step=()=>{const e=Z.q[Z.k];if(!e)return end();let t=e.t;const i=e.i;if(t==='clue'&&!i.q)t='it';if(t==='ear'&&(!hear()||i.k==='L'))t=i.k==='L'?'it':canBuild(i)?'build':'it';e.r=t;Z.lock=false;Z.first=Z.first||0;
+ if(t==='card'){frame(`<p class="ask">${i.k==='L'?'Lettera nuova':i.k==='C'?'Città nuova':'Novità'}</p>${big(i,i.k==='L'?'xl':'')}<p class="pn">${esc(i.p)}</p><p class="mean">${esc(i.k==='L'?i.h:i.it)}</p>${i.k==='L'?`<p class="ex"><b lang="ru">${i.ex}</b> ${esc(tr(i.ex))}, «${i.it}»</p>`:''}${i.k==='C'?`<p class="ex">${esc(i.f)}</p>`:''}${spk}`,'<button class="go" data-a="next">Avanti</button>');if(S.set.snd&&voice)sound(i)}
+ else if(t==='dlg'){frame(`<p class="ask">Leggi il dialogo. Tocca una battuta per sentirla.</p><div class="dl">${e.l.w.map((x,n)=>`<button class="${n%2?'b':'a'}" data-a="say" data-v="${esc(x.id)}"><b lang="ru">${show(x)}</b>${S.set.tr?`<small>${esc(x.p)}</small>`:''}<span>${esc(x.it)}</span></button>`).join('')}</div>`,'<button class="go" data-a="next">Comincia gli esercizi</button>')}
+ else if(t==='ru'||t==='it'||t==='ear'||t==='clue'){const key=i.k==='L'&&t==='ru'?'p':t==='ru'?'it':'ru',o=shuf([i,...others(i,key)]);e.o=o;const fr=key==='it'||key==='p';
+  frame(`<p class="ask">${t==='clue'?'Di quale città si parla?':t==='ear'?'Che cosa senti?':i.k==='C'&&fr?'Che città è?':i.k==='L'?(fr?'Che suono fa?':'Quale lettera fa questo suono?'):fr?'Che cosa significa?':'Come si dice in russo?'}</p>${t==='ear'?spk+'<button class="mu" data-a="mute">Ora non posso ascoltare</button>':t==='ru'?big(i,i.k==='L'?'xl':'')+(i.k!=='L'?(S.set.tr?`<p class="pn">${esc(i.p)}</p>`:'')+spk:''):`<p class="qi">${i.k==='L'?`«${i.p}», ${esc(i.h)}`:esc(t==='clue'?i.q:i.it)}</p>`}<div class="op${i.k==='L'?' g':''}">${o.map((x,n)=>`<button data-a="ans" data-v="${n}" ${fr?'':'lang="ru"'}>${key==='it'?esc(x.it):key==='p'?esc(x.p):show(x)}</button>`).join('')}</div>`);if(t==='ear')sound(i)}
+ else if(t==='build'){const w=toks(show(i)),low=(x,n)=>n||/^(Марко|Анна|Москв|Рим|Итал|Росси|Лена)/.test(bare(x))?x:x[0].toLowerCase()+x.slice(1);const a=w.map(low);const ex=shuf([...I.values()].filter(x=>x.k==='P'&&!/\s/.test(x.ru)&&x.l.n<=i.l.n)).map(show).filter(x=>!a.some(y=>bare(y).toLowerCase()===bare(x).toLowerCase())).slice(0,w.length>5?1:3);
+  e.a=a;e.b=shuf([...a,...ex]).map(x=>({x,u:0}));e.s=[];frame(`<p class="ask">Componi la frase in russo</p><p class="qi">${esc(i.it)}</p><div class="ln" id="ln" lang="ru"></div><div class="bk" id="bk" lang="ru"></div>`,'<button class="go" data-a="chk">Controlla</button>');tiles()}
+ else if(t==='type'){e.s='';frame(`<p class="ask">Scrivi in russo</p><p class="qi">${esc(i.it)}</p><p class="ty" id="ty" lang="ru"></p>${hear()?spk:''}<div class="kb" lang="ru">${['йцукенгшщзх','фывапролджэ','ячсмитьбюёъ'].map((r,n)=>`<div>${[...r].map(c=>`<button data-a="key" data-v="${c}">${c}</button>`).join('')}</div>`).join('')}<div><button data-a="hint">Aiuto</button><button data-a="key" data-v="⌫" aria-label="Cancella">⌫</button></div></div>`,'<button class="go" data-a="chk">Controlla</button>');typed()}
+ else if(t==='pair'){e.L=shuf(e.w);e.R=shuf(e.w);e.m=new Set;e.p=[null,null];e.bad=0;frame(`<p class="ask">Collega le coppie</p><div class="pr2">${[0,1].map(c=>`<div>${(c?e.R:e.L).map((x,n)=>`<button data-a="pair" data-c="${c}" data-v="${n}" ${c?'':'lang="ru"'}>${c?esc(x.k==='L'?x.p:x.it):show(x)}</button>`).join('')}</div>`).join('')}</div>`)}};
+const tiles=()=>{const e=Z.q[Z.k];$('ln').innerHTML=e.s.map((n,k)=>`<button data-a="un" data-v="${k}">${e.b[n].x}</button>`).join('');$('bk').innerHTML=e.b.map((o,n)=>`<button data-a="tile" data-v="${n}" ${o.u?'disabled':''}>${o.x}</button>`).join('');document.querySelector('[data-a=chk]').disabled=!e.s.length};
+const typed=()=>{const e=Z.q[Z.k];$('ty').innerHTML=esc(e.s)+'<i></i>';document.querySelector('[data-a=chk]').disabled=!e.s};
+const verdict=(ok,msg)=>{const e=Z.q[Z.k],i=e.i;if(Z.lock)return;Z.lock=true;if(!e.re){Z.n++;if(ok)Z.ok++;if(!ok)Z.miss.add(i.id)}
+ if(!ok)Z.q.push({t:e.r==='type'?'it':e.r,i,re:1});
+ $('ft').parentNode.className='sf '+(ok?'ok':'no');$('ft').innerHTML=`<p><b>${ok?msg||['Giusto!','Отли́чно!','Mолоде́ц!'.replace('M','М'),'Esatto!'][Math.random()*4|0]:'Non proprio'}</b><span lang="ru">${i.k==='L'?show(i)+' = '+esc(i.p):show(i)}</span>${i.k==='L'?'':`<span>${S.set.tr?esc(i.p)+' · ':''}${esc(i.it)}</span>`}</p><button class="go" data-a="next">Avanti</button>`;
+ document.querySelector('.pg i').style.width=(Z.k+1)/Z.q.length*100+'%';if(S.set.snd&&voice&&i.k!=='L')sound(i)};
+const end=()=>{const pct=Z.n?Math.round(Z.ok/Z.n*100):100,l=Z.l;const seen=new Set(Z.q.filter(e=>e.i).map(e=>e.i));
+ seen.forEach(i=>{if(!l||!S.srs[i.id]||S.srs[i.id][1]<=day()||Z.miss.has(i.id))grade(i,!Z.miss.has(i.id))});
+ const pass=!l?.x||pct>=70,pt=10+Z.ok;if(l&&pass)S.done[l.id]=Math.max(S.done[l.id]||0,pct);const was=xp(day());S.days[day()]=was+pt;save();
+ const goal=was<S.goal&&was+pt>=S.goal,nx=l&&pass&&(l.k==='C'?CI[l.ci+1]:L[l.n+1]),ms=[...Z.miss].map(k=>I.get(k));if(l&&l.k!=='C')openU=(nx||l).u.i;
+ app.className='ses';app.innerHTML=`<div class="fin"><div class="w"><p class="ann" lang="ru">${!pass?'Ещё раз!':pct>=80?'Отли́чно!':'Гото́во!'}</p><p class="num">${pct}%</p><h1>${!l?'Ripasso completato':!pass?'Serve almeno il 70%':l.x?'Linea completata: '+l.u.t:l.t+' completata'}</h1><p class="sub">+${pt} punti. ${goal?'Obiettivo di oggi raggiunto!':was+pt>=S.goal?`Oggi sei a ${was+pt}.`:`Te ne mancano ${S.goal-was-pt} per l’obiettivo di oggi.`}</p></div></div><main class="w">${ms.length?`<h2>Da rivedere</h2>${ms.map(row).join('')}`:'<h2>Nessun errore. Complimenti!</h2>'}<div class="btns end">${nx?`<button class="go c" data-a="start" data-v="${nx.id}">Prossima: ${nx.t}</button>`:!pass?`<button class="go c" data-a="start" data-v="${l.id}">Riprova</button>`:''}<button data-a="home">Torna all’inizio</button></div></main>`;scrollTo(0,0)};
+// ---------- azioni ----------
+const A={
+tab(v){tab=v;gr=ct=null;draw()},unit(v){openU=openU===+v?-1:+v;const y=scrollY;draw();scrollTo(0,y)},gram(v){tab='gram';gr=v||null;draw()},
+start(v){start(L.find(l=>l.id===v)||CI.find(l=>l.id===v))},city(v){if(!v&&ct){ct=null;draw();scrollTo(0,cy);return}if(!ct)cy=scrollY;tab='city';ct=v||null;draw()},says(v){sound(I.get(v),1)},review(){review(due())},
+drill(v){const all=Object.keys(S.srs).map(k=>I.get(k)).filter(Boolean),p=v==='type'?all.filter(canType):v==='listen'?all.filter(i=>i.k!=='L'):all.filter(i=>S.srs[i.id][0]===1);if(v==='listen'&&!voice)return say('');if(p.length<4)return toast('Impara prima qualche parola in più.');if(v==='listen'){S.set.snd=true;save()}review(shuf(p),v)},
+say(v){sound(I.get(v))},snd(){sound(Z.q[Z.k].i)},slow(){sound(Z.q[Z.k].i,1)},mute(){Z.mute=true;step()},
+next(){Z.k++;step()},home(){tab=Z?.back||'path';ct=null;Z=null;draw()},quit(b){if(Z.k<2||b.dataset.s)return A.home();$('ft').parentNode.className='sf';$('ft').innerHTML='<p><b>Vuoi uscire?</b><span>Questa sessione non verrà salvata.</span></p><div class="btns"><button data-a="quit" data-s="1">Esci</button><button class="go" data-a="stay">Continua</button></div>'},
+stay(){Z.lock?A.next():step()},
+ans(v,b){if(Z.lock)return;const e=Z.q[Z.k],ok=e.o[+v]===e.i;document.querySelectorAll('.op button').forEach((x,n)=>{x.disabled=true;if(e.o[n]===e.i)x.className='ok'});if(!ok)b.className='no';verdict(ok)},
+tile(v){if(Z.lock)return;const e=Z.q[Z.k];e.b[+v].u=1;e.s.push(+v);tiles()},un(v){if(Z.lock)return;const e=Z.q[Z.k];e.b[e.s.splice(+v,1)[0]].u=0;tiles()},
+key(v){if(Z.lock)return;const e=Z.q[Z.k];if(v==='⌫')e.s=e.s.slice(0,-1);else if(e.s.length<14)e.s+=v;typed()},
+hint(){if(Z.lock)return;const e=Z.q[Z.k],g=bare(e.i.ru).toLowerCase();let n=0;while(n<e.s.length&&e.s[n]===g[n])n++;e.s=g.slice(0,n+1);typed()},
+chk(){const e=Z.q[Z.k];if(Z.lock)return;if(e.r==='type'){const f=s=>bare(s).toLowerCase().replaceAll('ё','е');return verdict(f(e.s)===f(e.i.ru))}
+ const s=e.s.map(n=>e.b[n].x),j=x=>x.join(' ');if(j(s)===j(e.a))return verdict(true);if(!e.again&&j([...s].sort())===j([...e.a].sort())){e.again=1;return toast('Le parole sono giuste, prova a cambiare l’ordine.')}verdict(false)},
+pair(v,b){const e=Z.q[Z.k],c=+b.dataset.c;if(b.disabled)return;document.querySelectorAll(`.pr2 [data-c="${c}"]`).forEach(x=>x.classList.remove('s'));b.classList.add('s');e.p[c]=[(c?e.R:e.L)[+v],b];if(!c&&hear())sound(e.L[+v]);const [x,y]=e.p;if(!x||!y)return;e.p=[null,null];x[1].classList.remove('s');y[1].classList.remove('s');
+ if(x[0]===y[0]){x[1].disabled=y[1].disabled=true;e.m.add(x[0]);if(e.m.size===e.w.length)$('ft').innerHTML='<button class="go" data-a="next">Avanti</button>'}else{[x[1],y[1]].forEach(z=>{z.classList.add('no');setTimeout(()=>z.classList.remove('no'),500)})}},
+goal(v){S.goal=+v;save();keep()},set(v){S.set[v]=!S.set[v];save();keep()},test(){say('Приве́т! Как дела́?');if(voice)toast('Voce: '+voice.name)},
+async exp(){const s=JSON.stringify(S);try{await navigator.clipboard.writeText(s);toast('Codice copiato')}catch{$('bk').innerHTML='<textarea id="bt" rows="5" readonly aria-label="Codice"></textarea>';$('bt').value=s;$('bt').select()}},
+imp(){$('bk').innerHTML='<textarea id="bt" rows="5" placeholder="Incolla qui il codice" aria-label="Codice da ripristinare"></textarea><button class="go c" data-a="imp2">Sostituisci i progressi attuali</button>';$('bt').focus()},
+imp2(){try{const o=JSON.parse($('bt').value);if(!o.done||!o.srs||!merge(o))throw 0;for(const k in S.srs)if(!Array.isArray(S.srs[k]))delete S.srs[k];for(const k in S.done)S.done[k]=+S.done[k]||0;save();openU=null;draw();toast('Progressi ripristinati')}catch{toast('Il codice non è valido.')}}};
+const keep=()=>{const y=scrollY;draw();scrollTo(0,y)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](['quit','test','exp','imp','imp2'].includes(b.dataset.a)?b:b.dataset.v,b)});
+document.addEventListener('input',e=>{if(e.target.id==='cq'){cq=e.target.value;$('cl').innerHTML=cl()}if(e.target.id==='q'){query=e.target.value;$('wl').innerHTML=wl()}});
+document.addEventListener('keydown',e=>{if(!Z||e.metaKey||e.ctrlKey)return;const q=Z.q[Z.k];if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){const b=document.querySelector('.sf .go:not(:disabled)');if(b)b.click()}else if(q?.r==='type'&&!Z.lock){if(e.key==='Backspace')A.key('⌫');else if(/^[а-яё]$/i.test(e.key))A.key(e.key.toLowerCase())}});
+let last=day();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!Z&&last!==day()){last=day();draw()}});
+draw();
+if('serviceWorker' in navigator&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+self.__t={I,L,CI,tr,S,U};
+}
+</script></body></html>
